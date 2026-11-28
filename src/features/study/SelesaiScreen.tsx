@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { NihonGoLogo } from '@/components/brand/NihonGoLogo';
 import { JapaneseArtwork } from '@/components/brand/JapaneseArtwork';
@@ -8,10 +8,13 @@ import { useAppStore } from '@/stores/useAppStore';
 export function SelesaiScreen() {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const showToast = useAppStore((s) => s.showToast);
+  const completedIds = useAppStore((s) => s.completedIds);
   const { modules } = useModulesData();
 
   const mod = modules.find((m) => m.id === id) ?? modules[0];
+  const state = (location.state as { viewedCount?: number; totalCount?: number } | null) ?? {};
 
   const handleShare = () => {
     showToast('📋 Tautan progres belajar disalin!');
@@ -31,7 +34,7 @@ export function SelesaiScreen() {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-sumi tracking-tight mt-0.5">
             HORE!
           </h1>
-          <p className="mt-2 text-xs sm:text-sm text-sumiMuted max-w-[300px] leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-sumiMuted max-w-[320px] leading-relaxed">
             Kamu sudah menyelesaikan materi
             <br />
             <strong className="text-sumi text-sm sm:text-base">
@@ -39,7 +42,14 @@ export function SelesaiScreen() {
             </strong>
           </p>
 
-          <div className="w-44 h-40 my-6 rounded-[28px] overflow-hidden border-2 border-vermilion/30 shadow-md">
+          <div className="mt-3 px-4 py-2 rounded-2xl bg-rice border border-sand text-xs font-semibold text-sumiMuted">
+            {state.viewedCount
+              ? `${state.viewedCount}/${state.totalCount ?? state.viewedCount} bagian dipelajari • `
+              : ''}
+            Total {completedIds.length} modul selesai tercatat hari ini
+          </div>
+
+          <div className="w-44 h-40 my-5 rounded-[28px] overflow-hidden border-2 border-vermilion/30 shadow-md">
             <JapaneseArtwork type="daruma-win" />
           </div>
 
@@ -69,10 +79,10 @@ export function SelesaiScreen() {
               </button>
               <button
                 type="button"
-                onClick={() => navigate('/koleksi')}
+                onClick={() => navigate('/flashcard')}
                 className="min-h-[46px] py-3 rounded-full bg-rice border-2 border-sumi/25 text-sumi font-extrabold text-xs flex items-center justify-center gap-1.5 hover:border-vermilion transition"
               >
-                <span>📚</span> <span>Koleksi</span>
+                <span>🃏</span> <span>Flashcard</span>
               </button>
             </div>
           </div>

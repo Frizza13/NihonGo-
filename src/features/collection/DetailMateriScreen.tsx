@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { JapaneseArtwork } from '@/components/brand/JapaneseArtwork';
 import { useModulesData } from '@/hooks/useCurriculumData';
+import { speakJapanese } from '@/lib/audio/speech';
 import type { ProgressStatus } from '@/services/storage/types';
 import { useAppStore } from '@/stores/useAppStore';
 
@@ -20,8 +22,41 @@ export function DetailMateriScreen() {
   const setItemProgress = useAppStore((s) => s.setItemProgress);
   const showToast = useAppStore((s) => s.showToast);
 
-  const { modules } = useModulesData();
+  const { modules, bundle } = useModulesData();
   const mod = modules.find((m) => m.id === id) ?? modules[0];
+
+  const moduleItemsPreview = useMemo(() => {
+    if (!mod) return [];
+    if (mod.category === 'Kotoba') {
+      const matched = bundle.vocab.filter((v) => v.module_slug === mod.id);
+      return matched.slice(0, 10).map((v) => ({
+        title: v.kata,
+        sub: `${v.kana_reading} • ${v.arti_id}`,
+        speech: v.kana_reading,
+        route: `/kotoba/${encodeURIComponent(v.kata)}`,
+      }));
+    }
+    if (mod.category === 'Bunpou') {
+      const matched = bundle.grammar.filter((g) => g.module_slug === mod.id);
+      return matched.slice(0, 10).map((g) => ({
+        title: g.judul,
+        sub: g.pola,
+        speech: g.contoh[0]?.kana ?? '',
+        route: `/bunpou/${encodeURIComponent(g.judul)}`,
+      }));
+    }
+    if (mod.category === 'Kanji') {
+      const level = mod.level.replace('JLPT ', '');
+      const matched = bundle.kanji.filter((k) => k.level_code === level);
+      return matched.slice(0, 10).map((k) => ({
+        title: k.karakter,
+        sub: `${k.arti_id} (${k.jumlah_coretan} coretan)`,
+        speech: k.kunyomi[0]?.replace('.', '') || k.onyomi[0] || k.karakter,
+        route: `/kanji/${encodeURIComponent(k.karakter)}`,
+      }));
+    }
+    return [];
+  }, [mod, bundle]);
 
   if (!mod) return null;
 
@@ -45,9 +80,8 @@ export function DetailMateriScreen() {
 
   return (
     <AppShell>
-      <div className="flex-1 px-5 sm:px-8 pt-4 pb-8 max-w-5xl w-full mx-auto flex flex-col justify-between screen-enter">
+      <div className="flex-1 px-5 sm:px-8 pt-4 pb-8 max-w-5xl w-full mx-auto flex flex-col justify-between space-y-6 screen-enter">
         <div>
-          {/* Top Back & Heart Row */}
           <div className="flex items-center justify-between mb-4">
             <button
               type="button"
@@ -72,18 +106,15 @@ export function DetailMateriScreen() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Large Rounded Square Cover Illustration */}
             <div className="lg:col-span-5 aspect-[1.2/1] rounded-[28px] overflow-hidden border-2 border-vermilion/30 bg-rice shadow-md">
               <JapaneseArtwork type={mod.artwork} />
             </div>
 
-            {/* Info & Metadata */}
             <div className="lg:col-span-7 flex flex-col">
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-sumi leading-snug">
                 {mod.title}
               </h1>
 
-              {/* 3-Column Metadata Row */}
               <div className="mt-4 py-3 px-4 rounded-2xl bg-rice border border-sand grid grid-cols-3 text-center divide-x divide-sand shadow-card">
                 <div>
                   <span className="text-[11px] text-sumiMuted font-semibold block">Kategori</span>
@@ -103,12 +134,10 @@ export function DetailMateriScreen() {
                 </div>
               </div>
 
-              {/* Synopsis Paragraph */}
               <p className="mt-4 text-xs sm:text-sm leading-relaxed text-sumiMuted font-medium">
                 {mod.synopsis}
               </p>
 
-              {/* Mastery Status Selector (Persists locally or to Supabase) */}
               <div className="mt-4 p-3 rounded-2xl bg-rice border border-sand">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-sumiMuted block mb-2">
                   Status Penguasaan
@@ -131,7 +160,6 @@ export function DetailMateriScreen() {
                 </div>
               </div>
 
-              {/* CTA */}
               <button
                 type="button"
                 onClick={() => navigate(`/belajar/${mod.id}`)}
@@ -141,6 +169,43 @@ export function DetailMateriScreen() {
               </button>
             </div>
           </div>
+
+          {moduleItemsPreview.length > 0 && (
+            <section className="mt-6 p-4 sm:p-5 rounded-2xl bg-rice border border-sand shadow-card space-y-2.5">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-torii">
+                Daftar Item dalam Modul ({moduleItemsPreview.length})
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {moduleItemsPreview.map((item) => (
+                  <div
+                    key={item.title}
+                    className="p-3 rounded-xl bg-washi border border-sand flex items-center justify-between gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.route)}
+                      className="min-w-0 flex-1 text-left"
+                    >
+                      <p className="font-jp font-extrabold text-sm text-sumi truncate">
+                        {item.title}
+                      </p>
+                      <p className="text-[11px] text-sumiMuted truncate">{item.sub}</p>
+                    </button>
+                    {item.speech && (
+                      <button
+                        type="button"
+                        onClick={() => speakJapanese(item.speech, 1.0)}
+                        aria-label={`Dengarkan ${item.title}`}
+                        className="min-w-[38px] min-h-[38px] rounded-full bg-rice border border-sand text-xs shrink-0"
+                      >
+                        🔊
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </AppShell>

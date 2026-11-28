@@ -6,19 +6,14 @@ const NAV_TABS = [
   { to: '/', label: 'Beranda', icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z' },
   { to: '/aksara', label: 'Aksara (Kana)', icon: 'M5 4h14M12 4v16M7 12c0 4 3 7 8 7' },
   { to: '/jalur', label: 'Jalur Belajar', icon: 'M4 18l5-5 4 4 7-9M15 8h5v5' },
+  { to: '/kotoba', label: 'Kotoba (Kosakata)', icon: 'M4 6h16M4 12h16M4 18h10' },
+  { to: '/bunpou', label: 'Bunpou (Tata Bahasa)', icon: 'M4 7h16M4 17h16M9 7v10' },
+  { to: '/kanji', label: 'Kanji N5–N1', icon: 'M5 5h14v14H5zM12 5v14M5 12h14' },
+  { to: '/flashcard', label: 'Flashcard', icon: 'M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7zm4 4h6' },
   { to: '/koleksi', label: 'Koleksi', icon: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 3h8M8 12h8M8 16h5' },
   { to: '/favorit', label: 'Favorit', icon: 'M12 20.5s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.7A5.2 5.2 0 0 1 21 11.5c-2 4.5-9 9-9 9z' },
   { to: '/pencarian', label: 'Pencarian & Kamus', icon: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35' },
   { to: '/akun', label: 'Akun & Progres', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0' },
-];
-
-const QUICK_CATEGORIES = [
-  { filter: 'Semua', label: '📚 Semua Materi' },
-  { filter: 'Hiragana', label: 'あ Aksara Kana' },
-  { filter: 'Kotoba', label: '🏮 Kotoba' },
-  { filter: 'Bunpou', label: '📐 Bunpou' },
-  { filter: 'Kanji', label: '漢 Kanji N5–N1' },
-  { filter: 'Tadoku', label: '📖 Tadoku' },
 ];
 
 export function DesktopSidebar() {
@@ -29,7 +24,7 @@ export function DesktopSidebar() {
   const theme = useAppStore((s) => s.theme);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
 
-  const handleCategoryClick = (filter: string) => {
+  const handleLevelClick = (filter: string) => {
     setKoleksiFilter(filter);
     navigate('/koleksi');
   };
@@ -52,14 +47,14 @@ export function DesktopSidebar() {
         </button>
 
         {/* Main Navigation */}
-        <nav className="mt-6 space-y-1.5" aria-label="Menu Utama">
+        <nav className="mt-5 space-y-1" aria-label="Menu Utama">
           {NAV_TABS.map((tab) => (
             <NavLink
               key={tab.to}
               to={tab.to}
               end={tab.to === '/'}
               className={({ isActive }) =>
-                `min-h-[44px] px-3.5 py-2.5 rounded-2xl flex items-center gap-3 text-sm font-bold transition ${
+                `min-h-[42px] px-3.5 py-2 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold transition ${
                   isActive
                     ? 'bg-jp-gradient text-[#FFFDF9] shadow-sm'
                     : 'text-sumi hover:bg-washi'
@@ -69,9 +64,13 @@ export function DesktopSidebar() {
               {({ isActive }) => (
                 <>
                   <svg
-                    className="w-5 h-5 shrink-0"
+                    className="w-4 h-4 shrink-0"
                     viewBox="0 0 24 24"
-                    fill={isActive && tab.to !== '/pencarian' ? 'currentColor' : 'none'}
+                    fill={
+                      isActive && !['/pencarian', '/aksara', '/jalur', '/kotoba', '/bunpou'].includes(tab.to)
+                        ? 'currentColor'
+                        : 'none'
+                    }
                     stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
@@ -80,41 +79,24 @@ export function DesktopSidebar() {
                   >
                     <path d={tab.icon} />
                   </svg>
-                  <span>{tab.label}</span>
+                  <span className="truncate">{tab.label}</span>
                 </>
               )}
             </NavLink>
           ))}
         </nav>
 
-        {/* Category Shortcuts */}
-        <div className="mt-6 pt-5 border-t border-sand">
+        {/* JLPT Shortcuts */}
+        <div className="mt-5 pt-4 border-t border-sand">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-sumiMuted px-2 mb-2">
-            Kategori Belajar
+            Level JLPT
           </p>
-          <div className="space-y-1">
-            {QUICK_CATEGORIES.map((cat) => (
-              <button
-                key={cat.filter}
-                type="button"
-                onClick={() => handleCategoryClick(cat.filter)}
-                className={`w-full min-h-[40px] px-3 py-1.5 rounded-xl text-left text-xs font-bold transition flex items-center justify-between ${
-                  koleksiFilter === cat.filter
-                    ? 'bg-vermilion/10 text-torii'
-                    : 'text-sumiMuted hover:text-sumi hover:bg-washi'
-                }`}
-              >
-                <span>{cat.label}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-5 gap-1.5 mt-3">
+          <div className="grid grid-cols-5 gap-1.5">
             {['N5', 'N4', 'N3', 'N2', 'N1'].map((lvl) => (
               <button
                 key={lvl}
                 type="button"
-                onClick={() => handleCategoryClick(lvl)}
+                onClick={() => handleLevelClick(lvl)}
                 className={`min-h-[36px] rounded-xl text-xs font-extrabold transition border ${
                   koleksiFilter === lvl
                     ? 'bg-vermilion text-[#FFFDF9] border-vermilion'
@@ -129,7 +111,7 @@ export function DesktopSidebar() {
       </div>
 
       {/* Sidebar Bottom Controls */}
-      <div className="pt-4 mt-6 border-t border-sand space-y-2">
+      <div className="pt-4 mt-5 border-t border-sand space-y-2">
         <button
           type="button"
           onClick={toggleTheme}

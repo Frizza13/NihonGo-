@@ -15,7 +15,7 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-supabase': ['@supabase/supabase-js'],
-          'vendor-data': ['@tanstack/react-query', 'zustand', 'idb'],
+          'vendor-data': ['@tanstack/react-query', '@tanstack/react-virtual', 'minisearch', 'zustand', 'idb'],
           'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
           'curriculum-seed': [
             './src/data/seed/kana.json',

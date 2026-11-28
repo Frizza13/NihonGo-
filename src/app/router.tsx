@@ -14,6 +14,13 @@ import { TentangScreen } from '@/features/profile/TentangScreen';
 import { AkunScreen } from '@/features/profile/AkunScreen';
 import { AksaraScreen } from '@/features/aksara/AksaraScreen';
 import { JalurBelajarScreen } from '@/features/path/JalurBelajarScreen';
+import { KotobaScreen } from '@/features/kotoba/KotobaScreen';
+import { KotobaDetailScreen } from '@/features/kotoba/KotobaDetailScreen';
+import { BunpouScreen } from '@/features/bunpou/BunpouScreen';
+import { BunpouDetailScreen } from '@/features/bunpou/BunpouDetailScreen';
+import { KanjiScreen } from '@/features/kanji/KanjiScreen';
+import { KanjiDetailScreen } from '@/features/kanji/KanjiDetailScreen';
+import { FlashcardScreen } from '@/features/flashcard/FlashcardScreen';
 
 export const router = createBrowserRouter([
   { path: '/', element: <BerandaScreen /> },
@@ -23,6 +30,13 @@ export const router = createBrowserRouter([
   { path: '/register', element: <RegisterScreen /> },
   { path: '/aksara', element: <AksaraScreen /> },
   { path: '/jalur', element: <JalurBelajarScreen /> },
+  { path: '/kotoba', element: <KotobaScreen /> },
+  { path: '/kotoba/:id', element: <KotobaDetailScreen /> },
+  { path: '/bunpou', element: <BunpouScreen /> },
+  { path: '/bunpou/:id', element: <BunpouDetailScreen /> },
+  { path: '/kanji', element: <KanjiScreen /> },
+  { path: '/kanji/:karakter', element: <KanjiDetailScreen /> },
+  { path: '/flashcard', element: <FlashcardScreen /> },
   { path: '/koleksi', element: <KoleksiScreen /> },
   { path: '/favorit', element: <FavoritScreen /> },
   { path: '/materi/:id', element: <DetailMateriScreen /> },

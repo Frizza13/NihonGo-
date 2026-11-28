@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import { toSrsCardPayload } from '@/lib/srs/scheduler';
 import { getActiveRepository } from '@/services/storage/repositoryProvider';
-import type { ProgressStatus } from '@/services/storage/types';
+import type { ProgressStatus, SrsCardRecord } from '@/services/storage/types';
 
 export type ThemeMode = 'light' | 'dark';
 export type JpTextScale = 0.9 | 1 | 1.15 | 1.3;
@@ -13,6 +14,12 @@ export interface UserProfileState {
   authReady: boolean;
 }
 
+export interface PopoverTarget {
+  type: 'kanji' | 'vocab';
+  id: string;
+  fallbackText?: string;
+}
+
 interface AppState {
   user: UserProfileState;
   theme: ThemeMode;
@@ -21,14 +28,17 @@ interface AppState {
   speechRate: 1.0 | 0.7;
   drawerOpen: boolean;
   brandKitOpen: boolean;
-  activeKanjiKey: string | null;
+  activePopover: PopoverTarget | null;
+  popoverTriggerEl: HTMLElement | null;
   pendingMergeUserId: string | null;
   toastMessage: string | null;
   koleksiFilter: string;
   searchQuery: string;
   favoriteIds: string[];
   bookmarkedKanjiKeys: string[];
+  bookmarkedVocabKeys: string[];
   progressMap: Record<string, ProgressStatus>;
+  srsCardsMap: Record<string, SrsCardRecord>;
   completedIds: string[];
   historyIds: string[];
 
@@ -37,7 +47,9 @@ interface AppState {
   hydrateFromRepository: (data: {
     favoriteIds: string[];
     bookmarkedKanjiKeys: string[];
+    bookmarkedVocabKeys: string[];
     progressMap: Record<string, ProgressStatus>;
+    srsCardsMap: Record<string, SrsCardRecord>;
     completedIds: string[];
     theme?: ThemeMode;
     jpScale?: JpTextScale;
@@ -52,7 +64,9 @@ interface AppState {
   toggleSpeechRate: () => void;
   setDrawerOpen: (open: boolean) => void;
   setBrandKitOpen: (open: boolean) => void;
-  openKanjiPopover: (kanjiKey: string) => void;
+  openPopover: (target: PopoverTarget, triggerEl?: HTMLElement | null) => void;
+  openKanjiPopover: (kanjiKey: string, triggerEl?: HTMLElement | null) => void;
+  closePopover: () => void;
   closeKanjiPopover: () => void;
   showToast: (message: string) => void;
   clearToast: () => void;
@@ -60,7 +74,9 @@ interface AppState {
   setSearchQuery: (query: string) => void;
   toggleFavorite: (moduleId: string) => void;
   toggleKanjiBookmark: (kanjiChar: string) => void;
+  toggleVocabBookmark: (kata: string) => void;
   setItemProgress: (itemType: string, itemId: string, status: ProgressStatus) => void;
+  reviewFlashcard: (itemType: 'vocab' | 'kanji', itemId: string, rating: ProgressStatus) => void;
   markCompleted: (moduleId: string) => void;
   recordHistory: (moduleId: string) => void;
 }
@@ -99,14 +115,17 @@ export const useAppStore = create<AppState>((set, get) => ({
   speechRate: 1.0,
   drawerOpen: false,
   brandKitOpen: false,
-  activeKanjiKey: null,
+  activePopover: null,
+  popoverTriggerEl: null,
   pendingMergeUserId: null,
   toastMessage: null,
   koleksiFilter: 'Semua',
   searchQuery: '',
   favoriteIds: ['hiragana-dasar', 'tadoku-fushimi', 'kanji-alam-n5'],
   bookmarkedKanjiKeys: [],
+  bookmarkedVocabKeys: [],
   progressMap: {},
+  srsCardsMap: {},
   completedIds: [],
   historyIds: ['tadoku-fushimi', 'hiragana-dasar'],
 
@@ -118,7 +137,9 @@ export const useAppStore = create<AppState>((set, get) => ({
     set((state) => ({
       favoriteIds: data.favoriteIds,
       bookmarkedKanjiKeys: data.bookmarkedKanjiKeys,
+      bookmarkedVocabKeys: data.bookmarkedVocabKeys,
       progressMap: data.progressMap,
+      srsCardsMap: data.srsCardsMap,
       completedIds: data.completedIds,
       theme: data.theme ?? state.theme,
       jpScale: data.jpScale ?? state.jpScale,
@@ -169,9 +190,21 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setBrandKitOpen: (brandKitOpen) => set({ brandKitOpen }),
 
-  openKanjiPopover: (activeKanjiKey) => set({ activeKanjiKey }),
+  openPopover: (activePopover, triggerEl = null) =>
+    set({ activePopover, popoverTriggerEl: triggerEl }),
 
-  closeKanjiPopover: () => set({ activeKanjiKey: null }),
+  openKanjiPopover: (kanjiKey, triggerEl = null) =>
+    set({ activePopover: { type: 'kanji', id: kanjiKey }, popoverTriggerEl: triggerEl }),
+
+  closePopover: () => {
+    const prevEl = get().popoverTriggerEl;
+    set({ activePopover: null, popoverTriggerEl: null });
+    if (prevEl && typeof prevEl.focus === 'function') {
+      window.requestAnimationFrame(() => prevEl.focus());
+    }
+  },
+
+  closeKanjiPopover: () => get().closePopover(),
 
   showToast: (toastMessage) => set({ toastMessage }),
 
@@ -213,6 +246,22 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
+  toggleVocabBookmark: (kata) => {
+    const state = get();
+    const exists = state.bookmarkedVocabKeys.includes(kata);
+    const bookmarkedVocabKeys = exists
+      ? state.bookmarkedVocabKeys.filter((k) => k !== kata)
+      : [...state.bookmarkedVocabKeys, kata];
+    set({ bookmarkedVocabKeys });
+
+    const repo = getActiveRepository(state.user.id, state.user.isGuest);
+    if (exists) {
+      void repo.removeBookmark('vocab', kata).catch(() => {});
+    } else {
+      void repo.upsertBookmark('vocab', kata, null).catch(() => {});
+    }
+  },
+
   setItemProgress: (itemType, itemId, status) => {
     const state = get();
     const key = `${itemType}:${itemId}`;
@@ -227,6 +276,28 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ progressMap: nextMap, completedIds });
     const repo = getActiveRepository(state.user.id, state.user.isGuest);
     void repo.upsertProgress(itemType, itemId, status).catch(() => {});
+  },
+
+  reviewFlashcard: (itemType, itemId, rating) => {
+    const state = get();
+    const key = `${itemType}:${itemId}`;
+    const existingSrs = state.srsCardsMap[key];
+    const nextPayload = toSrsCardPayload(itemType, itemId, existingSrs, rating);
+
+    const nextProgress = { ...state.progressMap, [key]: rating };
+    const nextSrsMap: Record<string, SrsCardRecord> = {
+      ...state.srsCardsMap,
+      [key]: {
+        ...nextPayload,
+        id: existingSrs?.id,
+        user_id: state.user.id ?? 'guest-local',
+      },
+    };
+    set({ progressMap: nextProgress, srsCardsMap: nextSrsMap });
+
+    const repo = getActiveRepository(state.user.id, state.user.isGuest);
+    void repo.upsertProgress(itemType, itemId, rating).catch(() => {});
+    void repo.upsertSrsCard(nextPayload).catch(() => {});
   },
 
   markCompleted: (moduleId) => {

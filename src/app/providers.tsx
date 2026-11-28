@@ -8,7 +8,7 @@ import {
   getActiveRepository,
   getSupabaseRepositoryIfReady,
 } from '@/services/storage/repositoryProvider';
-import type { ProgressStatus } from '@/services/storage/types';
+import type { ProgressStatus, SrsCardRecord } from '@/services/storage/types';
 import { useAppStore, type JpTextScale } from '@/stores/useAppStore';
 
 const queryClient = new QueryClient({
@@ -27,10 +27,11 @@ function normalizeScale(val?: number): JpTextScale {
 
 async function syncUserFromRepository(userId: string | null, isGuest: boolean) {
   const repo = getActiveRepository(userId, isGuest);
-  const [profile, bookmarks, progress] = await Promise.all([
+  const [profile, bookmarks, progress, srsCards] = await Promise.all([
     repo.getProfile(),
     repo.getBookmarks(),
     repo.getAllProgress(),
+    repo.getAllSrsCards(),
   ]);
 
   const favoriteIds = bookmarks
@@ -38,6 +39,9 @@ async function syncUserFromRepository(userId: string | null, isGuest: boolean) {
     .map((b) => b.item_id);
   const bookmarkedKanjiKeys = bookmarks
     .filter((b) => b.item_type === 'kanji')
+    .map((b) => b.item_id);
+  const bookmarkedVocabKeys = bookmarks
+    .filter((b) => b.item_type === 'vocab')
     .map((b) => b.item_id);
 
   const progressMap: Record<string, ProgressStatus> = {};
@@ -49,10 +53,17 @@ async function syncUserFromRepository(userId: string | null, isGuest: boolean) {
     }
   }
 
+  const srsCardsMap: Record<string, SrsCardRecord> = {};
+  for (const card of srsCards) {
+    srsCardsMap[`${card.item_type}:${card.item_id}`] = card;
+  }
+
   useAppStore.getState().hydrateFromRepository({
     favoriteIds,
     bookmarkedKanjiKeys,
+    bookmarkedVocabKeys,
     progressMap,
+    srsCardsMap,
     completedIds,
     theme: profile?.tema === 'dark' ? 'dark' : profile?.tema === 'light' ? 'light' : undefined,
     jpScale: profile ? normalizeScale(Number(profile.skala_teks_jp)) : undefined,

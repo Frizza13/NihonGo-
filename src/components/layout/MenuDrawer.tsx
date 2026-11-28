@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { NihonGoLogo } from '@/components/brand/NihonGoLogo';
 import { useAppStore } from '@/stores/useAppStore';
 
+const DIRECT_MATERI_ITEMS = [
+  { to: '/kotoba', icon: '🏮', label: 'Kotoba (Kosakata)', badge: 'N5–N1' },
+  { to: '/bunpou', icon: '📐', label: 'Bunpou (Tata Bahasa)', badge: 'Pola' },
+  { to: '/kanji', icon: '漢', label: 'Kanji N5–N1', badge: 'Detail' },
+  { to: '/flashcard', icon: '🃏', label: 'Flashcard Tenang', badge: 'Hafalan' },
+];
+
 const CATEGORY_ITEMS = [
-  { filter: 'Semua', icon: '📚', label: 'Semua Materi', badge: 'N5–N1' },
-  { filter: 'Hiragana', icon: 'あ', label: 'Aksara Dasar (Kana)', badge: 'Nol' },
-  { filter: 'N5', icon: '🏮', label: 'Kotoba (Kosakata)', badge: 'N5–N1' },
-  { filter: 'Bunpou', icon: '📐', label: 'Bunpou (Tata Bahasa)', badge: 'Pola' },
-  { filter: 'Kanji', icon: '漢', label: 'Hafalan Kanji N5–N1', badge: 'Klik Arti' },
+  { filter: 'Semua', icon: '📚', label: 'Semua Modul', badge: 'N5–N1' },
   { filter: 'Tadoku', icon: '📖', label: 'Bacaan Interaktif (Tadoku)', badge: 'Cerita' },
 ];
 
@@ -99,8 +102,26 @@ export function MenuDrawer() {
             </button>
 
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-sumiMuted px-2 pt-3 mb-2">
-              Kategori Materi Belajar
+              Materi &amp; Latihan
             </p>
+            {DIRECT_MATERI_ITEMS.map((item) => (
+              <button
+                key={item.to}
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  navigate(item.to);
+                }}
+                className="w-full min-h-[44px] text-left px-3 py-2 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition"
+              >
+                <span>
+                  {item.icon} {item.label}
+                </span>
+                <span className="text-[11px] bg-sand px-2 py-0.5 rounded-full text-sumi font-bold">
+                  {item.badge}
+                </span>
+              </button>
+            ))}
             {CATEGORY_ITEMS.map((item) => (
               <button
                 key={item.filter}

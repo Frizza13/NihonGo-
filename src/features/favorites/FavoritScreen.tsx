@@ -9,13 +9,17 @@ export function FavoritScreen() {
   const navigate = useNavigate();
   const favoriteIds = useAppStore((s) => s.favoriteIds);
   const bookmarkedKanjiKeys = useAppStore((s) => s.bookmarkedKanjiKeys);
+  const bookmarkedVocabKeys = useAppStore((s) => s.bookmarkedVocabKeys);
   const openKanjiPopover = useAppStore((s) => s.openKanjiPopover);
   const setDrawerOpen = useAppStore((s) => s.setDrawerOpen);
-  const { modules, kanjiDictionary } = useModulesData();
+  const { modules, kanjiDictionary, bundle } = useModulesData();
 
   const favModules = modules.filter((m) => favoriteIds.includes(m.id));
   const favKanjis = bookmarkedKanjiKeys
     .map((key) => kanjiDictionary[key])
+    .filter((entry) => Boolean(entry));
+  const favVocabs = bookmarkedVocabKeys
+    .map((key) => bundle.vocab.find((v) => v.kata === key))
     .filter((entry) => Boolean(entry));
 
   return (
@@ -46,7 +50,7 @@ export function FavoritScreen() {
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-lg sm:text-2xl font-extrabold text-sumi">Materi Favorit</h1>
           <span className="px-3 py-1 rounded-full bg-vermilion/15 text-torii text-xs font-extrabold">
-            {favModules.length} Tersimpan
+            {favModules.length + favKanjis.length + favVocabs.length} Tersimpan
           </span>
         </div>
 
@@ -71,13 +75,36 @@ export function FavoritScreen() {
           </section>
         )}
 
+        {favVocabs.length > 0 && (
+          <section className="mb-5 p-4 rounded-2xl bg-rice border border-sand shadow-card">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-torii mb-2.5">
+              🏮 Kosakata Tersimpan ({favVocabs.length})
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {favVocabs.map((v) =>
+                v ? (
+                  <button
+                    key={v.kata}
+                    type="button"
+                    onClick={() => navigate(`/kotoba/${encodeURIComponent(v.kata)}`)}
+                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-washi border border-sand hover:border-vermilion flex items-center gap-2 transition"
+                  >
+                    <span className="font-jp font-black text-base text-torii">{v.kata}</span>
+                    <span className="text-xs font-bold text-sumi">{v.arti_id}</span>
+                  </button>
+                ) : null,
+              )}
+            </div>
+          </section>
+        )}
+
         {favModules.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             {favModules.map((m) => (
               <ModuleCard key={m.id} module={m} />
             ))}
           </div>
-        ) : (
+        ) : favKanjis.length === 0 && favVocabs.length === 0 ? (
           <div className="mt-10 p-8 rounded-3xl bg-rice border border-sand text-center max-w-md mx-auto shadow-card">
             <p className="text-3xl mb-2">🏮</p>
             <h2 className="text-base font-bold text-sumi">Belum ada materi favorit</h2>
@@ -92,7 +119,7 @@ export function FavoritScreen() {
               Jelajahi Materi
             </button>
           </div>
-        )}
+        ) : null}
       </div>
     </AppShell>
   );

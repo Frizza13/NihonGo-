@@ -10,7 +10,7 @@ export function App() {
   return (
     <AppProviders>
       <RouterProvider router={router} />
-      <HankoPopover />
+      <HankoPopover onNavigate={(path) => { void router.navigate(path); }} />
       <BrandKitModal />
       <GuestMergeModal />
       <ToastNotification />
