@@ -1,0 +1,201 @@
+[
+  {
+    "judul": "Kalimat Pernyataan Sopan (～は～です)",
+    "pola": "[Subjek] は [Kata Benda / Kata Sifat] です",
+    "penjelasan": "Pola paling dasar untuk memperkenalkan diri atau menjelaskan identitas suatu benda secara sopan. Partikel は dibaca 'wa'.",
+    "contoh": [
+      { "jp": "私は学生です。", "kana": "わたしはがくせいです。", "id": "Saya adalah pelajar." },
+      { "jp": "こちらは田中さんです。", "kana": "こちらはたなかさんです。", "id": "Ini adalah saudara Tanaka." }
+    ],
+    "perbandingan": "Beda dengan partikel が: は menandai topik pembicaraan umum, sedangkan が menekankan subjek baru atau jawaban spesifik.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Kalimat Negatif Sopan (～じゃありません)",
+    "pola": "[Subjek] は [Kata Benda] じゃありません / ではありません",
+    "penjelasan": "Bentuk penyangkalan sopan untuk kata benda. 'じゃありません' dipakai dalam percakapan sehari-hari, sedangkan 'ではありません' lebih formal.",
+    "contoh": [
+      { "jp": "私は先生じゃありません。", "kana": "わたしはせんせいじゃありません。", "id": "Saya bukan guru." }
+    ],
+    "perbandingan": "Jangan gunakan ～じゃありません untuk kata kerja bentuk-ます; kata kerja memakai ～ません.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Kalimat Tanya (～か)",
+    "pola": "[Kalimat Sopan] + か",
+    "penjelasan": "Menambahkan partikel か di akhir kalimat sopan mengubahnya menjadi kalimat tanya tanpa perlu mengubah susunan kata.",
+    "contoh": [
+      { "jp": "お名前は何ですか。", "kana": "おなまえはなんですか。", "id": "Siapa nama Anda?" }
+    ],
+    "perbandingan": "Dalam tulisan sopan Jepang, tanda titik (。) atau tanda tanya (？) boleh digunakan di akhir か.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Kata Tunjuk Benda (これ・それ・あれ)",
+    "pola": "これ / それ / あれ は [Kata Benda] です",
+    "penjelasan": "これ (dekat pembicara), それ (dekat lawan bicara), あれ (jauh dari keduanya).",
+    "contoh": [
+      { "jp": "これは日本語の本です。", "kana": "これはにほんごのほんです。", "id": "Ini adalah buku bahasa Jepang." }
+    ],
+    "perbandingan": "これ/それ/あれ berdiri sendiri sebagai kata ganti, sedangkan この/その/あの harus diikuti kata benda (mis. この本).",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Kepemilikan & Keterangan (～の～)",
+    "pola": "[Kata Benda A] の [Kata Benda B]",
+    "penjelasan": "Partikel の menghubungkan dua kata benda untuk menyatakan kepemilikan, asal, atau kategori.",
+    "contoh": [
+      { "jp": "私のカバン", "kana": "わたしのかばん", "id": "Tas milik saya" },
+      { "jp": "日本の車", "kana": "にほんのくるま", "id": "Mobil buatan Jepang" }
+    ],
+    "perbandingan": "Urutannya terbalik dari bahasa Indonesia: pemilik/penjelas selalu berada sebelum の.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Keberadaan Benda & Makhluk (あります・います)",
+    "pola": "[Tempat] に [Benda] が あります / [Makhluk] が います",
+    "penjelasan": "あります digunakan untuk benda mati/tumbuhan/acara, sedangkan います digunakan untuk manusia dan hewan.",
+    "contoh": [
+      { "jp": "京都に有名な神社があります。", "kana": "きょうとにゆうめいなじんじゃがあります。", "id": "Di Kyoto ada kuil Shinto yang terkenal." },
+      { "jp": "庭に猫がいます。", "kana": "にわにねこがいます。", "id": "Di halaman ada kucing." }
+    ],
+    "perbandingan": "Tempat keberadaan memakai partikel に, bukan で (で dipakai untuk lokasi berlangsungnya aksi).",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Arah Pergerakan (～へ・～に行きます)",
+    "pola": "[Tempat] へ / に 行きます・来ます・帰ります",
+    "penjelasan": "Menyatakan tujuan perpindahan tempat dengan kata kerja pergi, datang, atau pulang. Partikel へ dibaca 'e'.",
+    "contoh": [
+      { "jp": "明日、学校へ行きます。", "kana": "あした、がっこうへいきます。", "id": "Besok saya pergi ke sekolah." }
+    ],
+    "perbandingan": "へ menekankan arah menuju tempat, sedangkan に sedikit lebih menekankan titik tujuan akhirnya; keduanya sering bisa saling menggantikan.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Objek Langsung Kata Kerja (～を～ます)",
+    "pola": "[Objek] を [Kata Kerja Transitive]",
+    "penjelasan": "Partikel を (dibaca 'o') menandai objek yang dikenai tindakan secara langsung.",
+    "contoh": [
+      { "jp": "朝ごはんを食べます。", "kana": "あさごはんをたべます。", "id": "Saya makan sarapan." }
+    ],
+    "perbandingan": "を hampir tidak pernah dipakai sebagai kata pertama kalimat; selalu menempel di belakang objek.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Ajakan Sopan (～ませんか・～ましょう)",
+    "pola": "[Akar Kata Kerja] + ませんか / ましょう",
+    "penjelasan": "～ませんか mengajak dengan halus sambil memberi ruang menolak; ～ましょう mengajak lebih langsung ('Ayo...').",
+    "contoh": [
+      { "jp": "一緒にお茶を飲みませんか。", "kana": "いっしょにおちゃをのみませんか。", "id": "Maukah minum teh bersama?" }
+    ],
+    "perbandingan": "Gunakan ～ませんか saat pertama kali menawarkan kepada orang lain, dan balas dengan ～ましょう untuk menyetujui.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Kata Sifat い dan な",
+    "pola": "[Kata Sifat-い] + Kata Benda / [Kata Sifat-な] な + Kata Benda",
+    "penjelasan": "Kata sifat い langsung menempel sebelum kata benda; kata sifat な wajib menyelipkan な sebelum kata benda.",
+    "contoh": [
+      { "jp": "高い山", "kana": "たかいやま", "id": "Gunung yang tinggi" },
+      { "jp": "静かな神社", "kana": "しずかなじんじゃ", "id": "Kuil yang tenang" }
+    ],
+    "perbandingan": "Hati-hati pada きれい (bersih/indah) dan 有名 (terkenal): meski berakhiran bunyi 'i', keduanya termasuk kata sifat な.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Menyatakan Keinginan (～たいです)",
+    "pola": "[Akar Kata Kerja-ます] + たいです",
+    "penjelasan": "Menyatakan keinginan pembicara ('ingin melakukan...').",
+    "contoh": [
+      { "jp": "日本へ行きたいです。", "kana": "にほんへいきたいです。", "id": "Saya ingin pergi ke Jepang." }
+    ],
+    "perbandingan": "～たいです hanya untuk keinginan diri sendiri atau pertanyaan langsung; untuk orang ketiga gunakan ～たがっています.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Permintaan Sopan (～てください)",
+    "pola": "[Kata Kerja Bentuk-て] + ください",
+    "penjelasan": "Digunakan untuk meminta orang lain melakukan sesuatu dengan sopan ('Tolong...').",
+    "contoh": [
+      { "jp": "ここに名前を書いてください。", "kana": "ここになまえをかいてください。", "id": "Tolong tulis nama di sini." }
+    ],
+    "perbandingan": "Untuk meminta agar TIDAK melakukan sesuatu, gunakan bentuk-ない + でください.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Meminta & Memberi Izin (～てもいいですか)",
+    "pola": "[Kata Kerja Bentuk-て] + もいいですか",
+    "penjelasan": "Menanyakan atau memberi izin secara sopan ('Bolehkah saya...?').",
+    "contoh": [
+      { "jp": "ここで食べてもいいですか。", "kana": "ここでたべてもいいですか。", "id": "Bolehkah saya makan di sini?" }
+    ],
+    "perbandingan": "Pasangannya adalah ～てはいけません untuk menyatakan larangan.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Menyatakan Larangan (～てはいけません)",
+    "pola": "[Kata Kerja Bentuk-て] + はいけません",
+    "penjelasan": "Menyatakan hal yang tidak diperbolehkan atau aturan ('Tidak boleh...').",
+    "contoh": [
+      { "jp": "神社の中で写真を撮ってはいけません。", "kana": "じんじゃのなかでしゃしんをとってはいけません。", "id": "Tidak boleh mengambil foto di dalam kuil." }
+    ],
+    "perbandingan": "Jika ingin menolak permintaan izin secara lebih halus kepada atasan/tamu, sering dipakai ～ちょっと… alih-alih ～てはいけません langsung.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Sedang Berlangsung / Kondisi (～ています)",
+    "pola": "[Kata Kerja Bentuk-て] + います",
+    "penjelasan": "Menyatakan aksi yang sedang berlangsung saat ini atau kondisi/pekerjaan yang menetap.",
+    "contoh": [
+      { "jp": "今、日本語を勉強しています。", "kana": "いま、にほんごをべんきょうしています。", "id": "Sekarang saya sedang belajar bahasa Jepang." }
+    ],
+    "perbandingan": "Berbeda dengan bentuk-ます yang menyatakan kebiasaan atau masa depan, ～ています fokus pada proses yang sedang berjalan.",
+    "level_code": "N5",
+    "module_slug": "bunpou-sopansantun",
+    "verified": true,
+    "placeholder": false
+  }
+]

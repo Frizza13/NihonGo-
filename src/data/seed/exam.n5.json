@@ -1,0 +1,127 @@
+[
+  {
+    "slug": "simulasi-mini-n5",
+    "judul": "Simulasi Mini JLPT N5",
+    "level_code": "N5",
+    "deskripsi": "Latihan simulasi singkat mencakup tiga bagian utama JLPT N5: Moji/Goi (Kosakata & Kanji), Bunpou/Dokkai (Tata Bahasa & Membaca), serta Choukai (Mendengarkan via suara native).",
+    "durasi_menit": 10,
+    "verified": true,
+    "placeholder": true,
+    "questions": [
+      {
+        "section": "moji_goi",
+        "soal": "Apa cara baca Hiragana yang tepat untuk Kanji 「山」 dalam kalimat 「富士山に登ります」?",
+        "pilihan": ["かわ", "やま / さん", "うみ", "はな"],
+        "jawaban_benar": 1,
+        "penjelasan": "Kanji 山 dibaca やま (kunyomi) saat berdiri sendiri dan さん (onyomi) pada nama 富士山 (Fujisan).",
+        "audio_text": null,
+        "urutan": 1,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "moji_goi",
+        "soal": "Pilih arti yang tepat untuk kata 「食べ物 (たべもの)」:",
+        "pilihan": ["Minuman", "Makanan", "Tempat makan", "Sekolah"],
+        "jawaban_benar": 1,
+        "penjelasan": "食べ物 menggabungkan akar kata 食べる (makan) dan 物 (benda) sehingga berarti makanan.",
+        "audio_text": null,
+        "urutan": 2,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "moji_goi",
+        "soal": "Hari apakah 「水曜日 (すいようび)」?",
+        "pilihan": ["Senin", "Selasa", "Rabu", "Kamis"],
+        "jawaban_benar": 2,
+        "penjelasan": "水曜日 berasal dari unsur air (水) yang merupakan hari Rabu.",
+        "audio_text": null,
+        "urutan": 3,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "bunpou_dokkai",
+        "soal": "Lengkapi kalimat: 「ここ＿＿＿写真を撮ってはいけません。」",
+        "pilihan": ["を", "で", "へ", "が"],
+        "jawaban_benar": 1,
+        "penjelasan": "Partikel で menandai tempat berlangsungnya suatu aksi (mengambil foto di sini).",
+        "audio_text": null,
+        "urutan": 4,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "bunpou_dokkai",
+        "soal": "Pilih kalimat sopan untuk meminta izin minum air:",
+        "pilihan": [
+          "水を飲んではいけません。",
+          "水を飲んでもいいですか。",
+          "水を飲みましたか。",
+          "水を飲みません。"
+        ],
+        "jawaban_benar": 1,
+        "penjelasan": "Pola [Bentuk-て] + もいいですか dipakai untuk meminta izin dengan sopan.",
+        "audio_text": null,
+        "urutan": 5,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "bunpou_dokkai",
+        "soal": "Bacalah kalimat singkat: 「朝早く行くと、静かできもちがいいです。」 Apa maksud kalimat tersebut?",
+        "pilihan": [
+          "Kalau pergi malam hari, sangat ramai.",
+          "Kalau pergi pagi-pagi sekali, tenang dan nyaman.",
+          "Kemarin pagi saya tidak jadi pergi.",
+          "Besok pagi saya ingin pulang."
+        ],
+        "jawaban_benar": 1,
+        "penjelasan": "朝早く = pagi-pagi sekali, 静か = tenang, 気持ちがいい = terasa nyaman.",
+        "audio_text": null,
+        "urutan": 6,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "choukai",
+        "soal": "Dengarkan audio. Kapan pembicara pergi ke sekolah?",
+        "pilihan": ["Kemarin", "Hari ini", "Besok", "Minggu depan"],
+        "jawaban_benar": 2,
+        "penjelasan": "Dalam rekaman disebutkan 「あした、がっこうへいきます」 yang berarti 'Besok saya pergi ke sekolah'.",
+        "audio_text": "あした、がっこうへいきます。",
+        "urutan": 7,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "choukai",
+        "soal": "Dengarkan audio. Apa yang diminum oleh pembicara?",
+        "pilihan": ["Kopi", "Teh hijau", "Air putih", "Susu"],
+        "jawaban_benar": 2,
+        "penjelasan": "Audio menyebutkan 「みずをのみます」 (minum air).",
+        "audio_text": "みずをのみます。",
+        "urutan": 8,
+        "verified": true,
+        "placeholder": true
+      },
+      {
+        "section": "choukai",
+        "soal": "Dengarkan audio. Apakah boleh mengambil foto?",
+        "pilihan": [
+          "Ya, boleh",
+          "Tidak boleh",
+          "Hanya di luar gedung",
+          "Harus membayar"
+        ],
+        "jawaban_benar": 1,
+        "penjelasan": "Audio mengatakan 「ここでしゃしんをとってはいけません」 (Tidak boleh mengambil foto di sini).",
+        "audio_text": "ここでしゃしんをとってはいけません。",
+        "urutan": 9,
+        "verified": true,
+        "placeholder": true
+      }
+    ]
+  }
+]

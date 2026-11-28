@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NihonGo! — Platform Belajar Bahasa Jepang Interaktif</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            washi: '#FAF3E8',
+            rice: '#FFFDF9',
+            sand: '#F1E2CC',
+            torii: '#C83E2B',
+            vermilion: '#E0532C',
+            persimmon: '#F27427',
+            sumi: '#2A1D18',
+            sumiMuted: '#6E564C',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --washi-cream: #FAF3E8;
+      --rice-paper: #FFFDF9;
+      --soft-sand: #F1E2CC;
+      --torii-red: #C83E2B;
+      --vermilion-orange: #E0532C;
+      --persimmon-orange: #F27427;
+      --sumi-ink: #2A1D18;
+      --sumi-muted: #6E564C;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+      background-color: #EFE5D6;
+      color: var(--sumi-ink);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Warm Red-to-Orange Japanese Gradient */
+    .bg-jp-gradient {
+      background: linear-gradient(145deg, #C83E2B 0%, #E0532C 52%, #F27427 100%);
+    }
+
+    .bg-jp-gradient-soft {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FAF3E8 60%, #F4E4CE 100%);
+    }
+
+    /* Seamless SVG Japanese Script & Ornament Texture (Cream Surface Version) */
+    .bg-jp-pattern-cream {
+      background-color: #FAF3E8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23C83E2B' stroke-opacity='0.08' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Torii Gate --%3E%3Cpath d='M22 24h36M26 32h28M31 24v26M49 24v26M40 24v8'/%3E%3C!-- Mount Fuji --%3E%3Cpath d='M138 52l18-26 18 26zM150 35l6 4 6-4'/%3E%3C!-- Seigaiha Waves --%3E%3Cpath d='M86 98a14 14 0 0 1 28 0M91 98a9 9 0 0 1 18 0M96 98a4 4 0 0 1 8 0'/%3E%3C!-- Sakura Blossom --%3E%3Ccircle cx='185' cy='96' r='3'/%3E%3Cpath d='M185 84c3 4 3 8 0 9-3-1-3-5 0-9zm11 8c-4 3-8 3-9 0 1-3 5-3 9 0zm-4 13c-3-4-2-8 1-9 2 2 2 6-1 9zm-14 0c-3-3-3-7-1-9 3 1 4 5 1 9zm-4-13c4-3 8-3 9 0-1 3-5 3-9 0z'/%3E%3C!-- Chochin Lantern --%3E%3Crect x='28' y='138' width='20' height='26' rx='9'/%3E%3Cpath d='M33 135h10M33 167h10M28 147h20M28 155h20'/%3E%3C!-- Origami Crane --%3E%3Cpath d='M132 162l14-12 16 6-12 10zm14-12l-4-14 10 10m10 10l10-12'/%3E%3C!-- Daruma --%3E%3Ccircle cx='105' cy='188' r='13'/%3E%3Cpath d='M98 184h14M101 188h2M107 188h2'/%3E%3C/g%3E%3Cg fill='%23C83E2B' fill-opacity='0.075' font-family='sans-serif' font-weight='700' font-size='15'%3E%3Ctext x='92' y='34'%3Eあ%3C/text%3E%3Ctext x='192' y='40'%3E日%3C/text%3E%3Ctext x='24' y='96'%3Eカ%3C/text%3E%3Ctext x='142' y='112'%3E本%3C/text%3E%3Ctext x='78' y='145'%3Eの%3C/text%3E%3Ctext x='184' y='162'%3E語%3C/text%3E%3Ctext x='32' y='202'%3E学%3C/text%3E%3Ctext x='152' y='204'%3E花%3C/text%3E%3Ctext x='62' y='64'%3Eう%3C/text%3E%3Ctext x='120' y='72'%3Eサ%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Seamless SVG Japanese Script & Ornament Texture (Vermilion-Orange Surface Version) */
+    .bg-jp-pattern-vermilion {
+      background: linear-gradient(150deg, #C83E2B 0%, #DF512B 54%, #F27427 100%);
+      position: relative;
+    }
+    .bg-jp-pattern-vermilion::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23FFFDF9' stroke-opacity='0.14' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24h36M26 32h28M31 24v26M49 24v26M40 24v8'/%3E%3Cpath d='M138 52l18-26 18 26zM150 35l6 4 6-4'/%3E%3Cpath d='M86 98a14 14 0 0 1 28 0M91 98a9 9 0 0 1 18 0M96 98a4 4 0 0 1 8 0'/%3E%3Ccircle cx='185' cy='96' r='3'/%3E%3Cpath d='M185 84c3 4 3 8 0 9-3-1-3-5 0-9zm11 8c-4 3-8 3-9 0 1-3 5-3 9 0zm-4 13c-3-4-2-8 1-9 2 2 2 6-1 9zm-14 0c-3-3-3-7-1-9 3 1 4 5 1 9zm-4-13c4-3 8-3 9 0-1 3-5 3-9 0z'/%3E%3Crect x='28' y='138' width='20' height='26' rx='9'/%3E%3Cpath d='M33 135h10M33 167h10M28 147h20M28 155h20'/%3E%3Cpath d='M132 162l14-12 16 6-12 10zm14-12l-4-14 10 10m10 10l10-12'/%3E%3Ccircle cx='105' cy='188' r='13'/%3E%3Cpath d='M98 184h14M101 188h2M107 188h2'/%3E%3C/g%3E%3Cg fill='%23FFFDF9' fill-opacity='0.14' font-family='sans-serif' font-weight='700' font-size='15'%3E%3Ctext x='92' y='34'%3Eあ%3C/text%3E%3Ctext x='192' y='40'%3E日%3C/text%3E%3Ctext x='24' y='96'%3Eカ%3C/text%3E%3Ctext x='142' y='112'%3E本%3C/text%3E%3Ctext x='78' y='145'%3Eの%3C/text%3E%3Ctext x='184' y='162'%3E語%3C/text%3E%3Ctext x='32' y='202'%3E学%3C/text%3E%3Ctext x='152' y='204'%3E花%3C/text%3E%3Ctext x='62' y='64'%3Eい%3C/text%3E%3Ctext x='120' y='72'%3Eお%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Hide scrollbar inside phone frame while allowing smooth scroll */
+    .phone-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(200, 62, 43, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Horizontal pill bar scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle floating sakura animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Clickable Kanji token styling */
+    .kanji-token {
+      display: inline-block;
+      cursor: pointer;
+      border-bottom: 2px dashed #E0532C;
+      border-radius: 6px;
+      padding: 0 2px;
+      transition: all 0.18s ease;
+    }
+    .kanji-token:hover, .kanji-token:active {
+      background-color: rgba(224, 83, 44, 0.14);
+      color: #C83E2B;
+      transform: translateY(-1px);
+    }
+
+    /* Furigana toggle */
+    .hide-furigana rt {
+      visibility: hidden;
+      opacity: 0;
+    }
+    ruby rt {
+      font-size: 0.62em;
+      color: #C83E2B;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#EFE4D4] text-sumi selection:bg-vermilion selection:text-white">
+
+  <!-- TOP PRESENTATION & SCREEN SWITCHER BAR -->
+  <header class="sticky top-0 z-40 bg-rice/95 backdrop-blur-md border-b border-sand shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <!-- Left: Brand Identity & Tagline -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('beranda')">
+          <div id="top-brand-logo"></div>
+          <div class="hidden sm:block border-l border-sand pl-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-torii block">UI/UX Interactive Prototype</span>
+            <span class="text-xs text-sumiMuted">Rekreasi Desain • Hiragana–JLPT N1</span>
+          </div>
+        </div>
+
+        <!-- Brand Kit Button (Mobile/Tablet position) -->
+        <button onclick="toggleBrandKit(true)" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-washi border border-torii/30 text-torii text-xs font-bold hover:bg-torii hover:text-white transition">
+          <span>🎨 Brand Kit</span>
+        </button>
+      </div>
+
+      <!-- Center: Quick Screen Jump Pills for All 14 Recreated Screens -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="screen-pills-container">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Right: Brand Kit Button (Desktop) -->
+      <div class="hidden lg:flex items-center gap-2">
+        <button onclick="toggleBrandKit(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-jp-gradient text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+          <span>🎨 Brand Kit & Tekstur</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE: CENTERED MOBILE APP VIEWPORT FRAME -->
+  <main class="flex-1 flex flex-col items-center justify-center py-4 sm:py-7 px-3 relative">
+    <!-- Subtle Helper Hint above Phone -->
+    <div class="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs text-sumiMuted bg-rice/80 backdrop-blur px-3.5 py-1.5 rounded-full border border-sand shadow-xs">
+      <span class="inline-block w-2 h-2 rounded-full bg-vermilion animate-pulse"></span>
+      <span>Klik elemen di layar HP untuk navigasi langsung • Klik <strong>Kanji bergaris putus</strong> untuk melihat arti & suara</span>
+    </div>
+
+    <!-- SLEEK MOBILE DEVICE FRAME (400px x 820px on Desktop, Responsive on Small Mobile) -->
+    <div id="phone-bezel" class="relative w-full max-w-[400px] h-[780px] sm:h-[820px] bg-rice rounded-[44px] border-[8px] border-[#2A1D18] shadow-[0_24px_60px_rgba(42,29,24,0.24)] overflow-hidden flex flex-col">
+      
+      <!-- Top Phone Notch / Dynamic Island & Status Bar -->
+      <div id="phone-statusbar" class="relative z-30 flex items-center justify-between px-6 pt-2.5 pb-1.5 text-[11px] font-bold select-none transition-colors duration-200">
+        <span>9:41</span>
+        <!-- Dynamic Island Pill -->
+        <div class="w-24 h-5 bg-[#1F1512] rounded-full flex items-center justify-end px-2 shadow-inner">
+          <span class="w-2 h-2 rounded-full bg-[#3A2822] border border-[#523931]"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <!-- Signal & Battery SVG -->
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20V4L2 20z"/></svg>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M16 7H4c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-1h2v-4h-2V9c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+      </div>
+
+      <!-- DYNAMIC SCREEN CONTENT VIEWPORT -->
+      <div id="app-viewport" class="flex-1 relative overflow-y-auto overflow-x-hidden phone-scroll flex flex-col">
+        <!-- Active Screen Rendered Here via JS -->
+      </div>
+
+      <!-- PERSISTENT BOTTOM NAVIGATION BAR (Shown on Beranda, Koleksi, Favorit, Akun) -->
+      <nav id="bottom-nav" class="hidden relative z-30 bg-rice border-t border-sand px-3 py-2 grid grid-cols-4 gap-1 shadow-[0_-4px_16px_rgba(42,29,24,0.05)]">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- SLIDE-OVER MENU KATEGORI DRAWER (Overlay inside phone frame) -->
+      <div id="menu-drawer-overlay" class="hidden absolute inset-0 z-40 bg-sumi/45 backdrop-blur-[2px] transition-opacity" onclick="toggleMenuDrawer(false)">
+        <aside id="menu-drawer-panel" class="w-[82%] max-w-[315px] h-full bg-jp-pattern-cream border-r border-sand shadow-2xl p-5 flex flex-col justify-between overflow-y-auto" onclick="event.stopPropagation()">
+          <div>
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-sand">
+              <div id="drawer-logo"></div>
+              <button onclick="toggleMenuDrawer(false)" class="w-8 h-8 rounded-full bg-sand/70 hover:bg-vermilion hover:text-white flex items-center justify-center text-sumi transition" aria-label="Tutup Menu">
+                ✕
+              </button>
+            </div>
+
+            <!-- Category Navigation List (Faithful to Wireframe Page 3 Sidebar) -->
+            <div class="mt-4 space-y-1.5">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-sumiMuted px-2 mb-2">Kategori Materi Belajar</p>
+              <button onclick="selectCategoryFilter('Semua')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-bold text-sm text-sumi flex items-center justify-between transition">
+                <span>📚 Semua Materi</span>
+                <span class="text-xs text-vermilion">N5–N1</span>
+              </button>
+              <button onclick="selectCategoryFilter('Hiragana')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition">
+                <span>あ Aksara Dasar (Kana)</span>
+                <span class="text-[11px] bg-sand px-2 py-0.5 rounded-full">Nol</span>
+              </button>
+              <button onclick="selectCategoryFilter('N5')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition">
+                <span>🏮 Kotoba (Kosakata)</span>
+                <span class="text-[11px] bg-sand px-2 py-0.5 rounded-full">N5–N1</span>
+              </button>
+              <button onclick="selectCategoryFilter('Bunpou')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition">
+                <span>📐 Bunpou (Tata Bahasa)</span>
+                <span class="text-[11px] bg-sand px-2 py-0.5 rounded-full">Pola</span>
+              </button>
+              <button onclick="selectCategoryFilter('Kanji')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition">
+                <span>漢 Hafalan Kanji N5–N1</span>
+                <span class="text-[11px] bg-sand px-2 py-0.5 rounded-full">Klik Arti</span>
+              </button>
+              <button onclick="selectCategoryFilter('Tadoku')" class="w-full text-left px-3 py-2.5 rounded-2xl hover:bg-vermilion/10 font-semibold text-sm text-sumi flex items-center justify-between transition">
+                <span>📖 Bacaan Interaktif (Tadoku)</span>
+                <span class="text-[11px] bg-sand px-2 py-0.5 rounded-full">Cerita</span>
+              </button>
+            </div>
+
+            <!-- JLPT Level Quick Chips -->
+            <div class="mt-5 pt-4 border-t border-sand">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-sumiMuted px-2 mb-2.5">Pilih Level JLPT</p>
+              <div class="grid grid-cols-5 gap-1.5 px-1">
+                <button onclick="selectCategoryFilter('N5')" class="py-1.5 rounded-xl bg-vermilion text-white font-bold text-xs shadow-xs">N5</button>
+                <button onclick="selectCategoryFilter('N4')" class="py-1.5 rounded-xl bg-rice border border-sand hover:border-vermilion font-bold text-xs">N4</button>
+                <button onclick="selectCategoryFilter('N3')" class="py-1.5 rounded-xl bg-rice border border-sand hover:border-vermilion font-bold text-xs">N3</button>
+                <button onclick="selectCategoryFilter('N2')" class="py-1.5 rounded-xl bg-rice border border-sand hover:border-vermilion font-bold text-xs">N2</button>
+                <button onclick="selectCategoryFilter('N1')" class="py-1.5 rounded-xl bg-rice border border-sand hover:border-vermilion font-bold text-xs">N1</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drawer Footer -->
+          <div class="pt-4 border-t border-sand space-y-2">
+            <button onclick="toggleMenuDrawer(false); navigateTo('tentang');" class="w-full py-2.5 px-3 rounded-2xl bg-rice border border-sand hover:border-vermilion text-xs font-bold text-sumi flex items-center justify-between transition">
+              <span>ℹ️ Tentang NihonGo!</span>
+              <span>→</span>
+            </button>
+            <button onclick="toggleMenuDrawer(false); navigateTo('auth-choice');" class="w-full py-2 px-3 rounded-2xl text-xs font-semibold text-torii hover:bg-torii/10 text-center transition">
+              Keluar / Layar Awal
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- KANJI / KOTOBA HANKO POPOVER MODAL (Inside Phone Frame) -->
+      <div id="kanji-popover-overlay" class="hidden absolute inset-0 z-50 bg-sumi/45 backdrop-blur-[2px] flex items-end justify-center p-3" onclick="closeKanjiPopover()">
+        <div id="kanji-popover-card" class="w-full bg-rice rounded-[28px] border-2 border-torii shadow-2xl p-4 screen-enter" onclick="event.stopPropagation()">
+          <!-- Populated dynamically when user clicks any Kanji -->
+        </div>
+      </div>
+
+      <!-- IN-PHONE TOAST NOTIFICATION (Never uses alert()) -->
+      <div id="phone-toast" class="hidden absolute top-12 left-1/2 -translate-x-1/2 z-50 bg-sumi text-rice text-xs font-semibold px-4 py-2 rounded-full shadow-lg whitespace-nowrap">
+        Notifikasi
+      </div>
+
+      <!-- Home Indicator Bar -->
+      <div class="bg-rice py-1.5 flex justify-center">
+        <div class="w-28 h-1 bg-sumi/20 rounded-full"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BRAND KIT & JAPANESE TEXTURE MODAL -->
+  <div id="brand-kit-modal" class="hidden fixed inset-0 z-50 bg-sumi/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="toggleBrandKit(false)">
+    <div class="bg-rice border border-sand rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-4 border-b border-sand">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-torii">Identitas Visual & Desain Sistem</span>
+          <h2 class="text-xl font-extrabold text-sumi">Brand Kit — NihonGo!</h2>
+        </div>
+        <button onclick="toggleBrandKit(false)" class="w-9 h-9 rounded-full bg-washi border border-sand hover:bg-vermilion hover:text-white font-bold transition">✕</button>
+      </div>
+
+      <!-- 1. Logo Variants -->
+      <div class="mt-5">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted mb-3">1. Variasi Logo (Gerbang Torii, Stempel Hanko & Matahari Jingga)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-washi border border-sand flex flex-col items-center justify-center gap-2">
+            <div id="kit-logo-light"></div>
+            <span class="text-[11px] font-semibold text-sumiMuted">Utama (Header Cream)</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-jp-pattern-vermilion border border-torii flex flex-col items-center justify-center gap-2">
+            <div id="kit-logo-dark" class="relative z-10"></div>
+            <span class="relative z-10 text-[11px] font-semibold text-rice/90">Splash & Banner</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-rice border border-sand flex flex-col items-center justify-center gap-2">
+            <div id="kit-logo-badge"></div>
+            <span class="text-[11px] font-semibold text-sumiMuted">Emblem Login / App Icon</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Color Palette -->
+      <div class="mt-6">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted mb-3">2. Palet Warna (Cream Kertas Washi & Merah ke Jingga)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-2.5 rounded-2xl border border-sand bg-white">
+            <div class="h-12 rounded-xl bg-[#FAF3E8] border border-sand mb-2"></div>
+            <p class="text-xs font-bold">Washi Cream</p>
+            <p class="text-[11px] text-sumiMuted font-mono">#FAF3E8</p>
+          </div>
+          <div class="p-2.5 rounded-2xl border border-sand bg-white">
+            <div class="h-12 rounded-xl bg-[#C83E2B] mb-2"></div>
+            <p class="text-xs font-bold">Torii Vermilion</p>
+            <p class="text-[11px] text-sumiMuted font-mono">#C83E2B</p>
+          </div>
+          <div class="p-2.5 rounded-2xl border border-sand bg-white">
+            <div class="h-12 rounded-xl bg-[#E0532C] mb-2"></div>
+            <p class="text-xs font-bold">Red-Orange Card</p>
+            <p class="text-[11px] text-sumiMuted font-mono">#E0532C</p>
+          </div>
+          <div class="p-2.5 rounded-2xl border border-sand bg-white">
+            <div class="h-12 rounded-xl bg-[#F27427] mb-2"></div>
+            <p class="text-xs font-bold">Persimmon Jingga</p>
+            <p class="text-[11px] text-sumiMuted font-mono">#F27427</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Seamless Japanese Script & Ornament Texture -->
+      <div class="mt-6">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted mb-3">3. Tekstur Latar Aksara & Ornamen Jepang</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="h-28 rounded-2xl bg-jp-pattern-cream border border-sand p-3 flex items-end">
+            <span class="bg-rice/90 px-2.5 py-1 rounded-lg text-[11px] font-bold text-sumi border border-sand">Tekstur Washi Cream (Hiragana, Katakana, Kanji, Torii, Sakura)</span>
+          </div>
+          <div class="h-28 rounded-2xl bg-jp-pattern-vermilion border border-torii p-3 flex items-end">
+            <span class="relative z-10 bg-sumi/60 text-rice px-2.5 py-1 rounded-lg text-[11px] font-bold">Tekstur Vermilion-Jingga (Splash, Header & Banner)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CUSTOM SVG BRAND LOGO & JAPANESE VECTOR ILLUSTRATIONS
+    // =========================================================================
+
+    function getNihonGoLogoSVG(variant = 'default') {
+      if (variant === 'light-on-dark') {
+        return `
+          <div class="inline-flex items-center gap-2 select-none">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#FFFDF9" />
+              <circle cx="24" cy="24" r="15" fill="url(#sunGradLight)" opacity="0.22" />
+              <!-- Stylized Torii Gate + Open Book -->
+              <path d="M11 16.5C16 18 32 18 37 16.5" stroke="#C83E2B" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M14 21.5H34" stroke="#E0532C" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M18 17.5V31.5M30 17.5V31.5" stroke="#C83E2B" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M13 33.5C17.5 31 21.5 32 24 34C26.5 32 30.5 31 35 33.5" stroke="#F27427" stroke-width="2.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="sunGradLight" x1="9" y1="9" x2="39" y2="39">
+                  <stop stop-color="#C83E2B"/><stop offset="1" stop-color="#F27427"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="font-extrabold text-xl tracking-tight text-rice drop-shadow-xs">
+              Nihon<span class="text-[#FFE0B2]">Go!</span>
+            </span>
+          </div>
+        `;
+      }
+
+      if (variant === 'badge') {
+        return `
+          <div class="w-28 h-28 rounded-full bg-rice border-4 border-torii shadow-xl flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-jp-pattern-cream opacity-70"></div>
+            <svg class="w-14 h-14 relative z-10" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="24" fill="url(#badgeSun)" />
+              <path d="M13 19C19 21 37 21 43 19" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M16 25H40" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M21 20V37M35 20V37" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M15 39C20.5 36.2 25 37.5 28 39.8C31 37.5 35.5 36.2 41 39" stroke="#FFE6C7" stroke-width="2.8" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="badgeSun" x1="4" y1="4" x2="52" y2="52">
+                  <stop stop-color="#C83E2B"/><stop offset="1" stop-color="#F27427"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="relative z-10 font-extrabold text-base tracking-tight text-sumi -mt-0.5">
+              Nihon<span class="text-vermilion">Go!</span>
+            </span>
+          </div>
+        `;
+      }
+
+      if (variant === 'splash') {
+        return `
+          <div class="flex flex-col items-center gap-3 select-none">
+            <div class="w-32 h-32 rounded-[36px] bg-rice shadow-2xl border-4 border-[#FFE2C2] flex items-center justify-center relative animate-float-slow">
+              <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="27" fill="url(#splashSun)" />
+                <path d="M14 21C21 23.5 43 23.5 50 21" stroke="#FFFDF9" stroke-width="4.2" stroke-linecap="round"/>
+                <path d="M18 28.5H46" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M24 22.5V42M40 22.5V42" stroke="#FFFDF9" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M17 45C23.5 41.8 28.5 43.2 32 45.8C35.5 43.2 40.5 41.8 47 45" stroke="#FFE5C4" stroke-width="3.2" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="splashSun" x1="5" y1="5" x2="59" y2="59">
+                    <stop stop-color="#C83E2B"/><stop offset="1" stop-color="#F27427"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="text-center">
+              <h1 class="text-4xl font-extrabold tracking-tight text-rice drop-shadow">
+                Nihon<span class="text-[#FFE2B8]">Go!</span>
+              </h1>
+              <p class="text-xs font-bold tracking-widest uppercase text-rice/90 mt-1">日本語を楽しく学ぼう</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="inline-flex items-center gap-2 select-none">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#defLogoGrad)" />
+            <path d="M11 16.5C16 18 32 18 37 16.5" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M14 22H34" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 17.5V31.5M30 17.5V31.5" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M13 34C17.5 31.5 21.5 32.5 24 34.5C26.5 32.5 30.5 31.5 35 34" stroke="#FFE3C2" stroke-width="2.4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="defLogoGrad" x1="2" y1="2" x2="46" y2="46">
+                <stop stop-color="#C83E2B"/><stop offset="1" stop-color="#F27427"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="font-extrabold text-xl tracking-tight text-sumi">
+            Nihon<span class="text-vermilion">Go!</span>
+          </span>
+        </div>
+      `;
+    }
+
+    // Custom Japanese Scene Vector Illustrations (Zero external broken image URLs)
+    function getJapaneseArtworkSVG(type, large = false) {
+      const cls = large ? 'w-full h-full' : 'w-full h-full';
+      switch (type) {
+        case 'fuji-hero':
+          return `
+            <svg class="${cls}" viewBox="0 0 180 150" fill="none">
+              <circle cx="122" cy="48" r="34" fill="#FFE0B5" opacity="0.9"/>
+              <path d="M22 128L76 48L130 128H22Z" fill="#FFFDF9"/>
+              <path d="M62 69L76 48L90 69L83 65L76 71L69 65L62 69Z" fill="#F27427"/>
+              <path d="M106 128V86M146 128V86" stroke="#8C1D13" stroke-width="5" stroke-linecap="round"/>
+              <path d="M98 86C112 90 140 90 154 86" stroke="#8C1D13" stroke-width="6" stroke-linecap="round"/>
+              <path d="M102 97H150" stroke="#8C1D13" stroke-width="4" stroke-linecap="round"/>
+              <rect x="34" y="104" width="46" height="28" rx="6" fill="#FFE8CC" stroke="#C83E2B" stroke-width="2.5"/>
+              <text x="45" y="123" fill="#C83E2B" font-size="14" font-weight="800" font-family="Noto Sans JP">あ・漢</text>
+              <circle cx="30" cy="36" r="5" fill="#FFD1DC"/>
+              <circle cx="156" cy="30" r="4" fill="#FFD1DC"/>
+              <circle cx="164" cy="54" r="3.5" fill="#FFD1DC"/>
+            </svg>
+          `;
+        case 'hiragana':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#FFF7EB"/>
+              <circle cx="70" cy="60" r="42" fill="#FDE4C8"/>
+              <text x="70" y="75" text-anchor="middle" fill="#C83E2B" font-size="52" font-weight="900" font-family="Noto Sans JP">あ</text>
+              <text x="24" y="32" fill="#F27427" font-size="16" font-weight="700" font-family="Noto Sans JP">い</text>
+              <text x="108" y="34" fill="#E0532C" font-size="16" font-weight="700" font-family="Noto Sans JP">う</text>
+              <text x="26" y="102" fill="#E0532C" font-size="16" font-weight="700" font-family="Noto Sans JP">え</text>
+              <text x="108" y="102" fill="#F27427" font-size="16" font-weight="700" font-family="Noto Sans JP">お</text>
+            </svg>
+          `;
+        case 'torii-story':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#FCEAD2"/>
+              <circle cx="70" cy="48" r="28" fill="#F27427" opacity="0.28"/>
+              <path d="M32 34C48 39 92 39 108 34" stroke="#C83E2B" stroke-width="6" stroke-linecap="round"/>
+              <path d="M38 47H102" stroke="#E0532C" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M48 37V96M92 37V96" stroke="#C83E2B" stroke-width="6" stroke-linecap="round"/>
+              <path d="M20 96H120" stroke="#C83E2B" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="28" cy="26" r="4" fill="#F27427"/>
+              <circle cx="114" cy="24" r="3.5" fill="#C83E2B"/>
+            </svg>
+          `;
+        case 'kanji-n5':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#FFF5E6"/>
+              <rect x="28" y="18" width="84" height="84" rx="18" fill="#FFFDF9" stroke="#E0532C" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <text x="70" y="75" text-anchor="middle" fill="#2A1D18" font-size="48" font-weight="900" font-family="Noto Sans JP">山</text>
+              <span class="sr-only">Kanji Gunung</span>
+              <circle cx="104" cy="26" r="9" fill="#C83E2B"/>
+              <text x="104" y="30" text-anchor="middle" fill="#FFFDF9" font-size="10" font-weight="800">N5</text>
+            </svg>
+          `;
+        case 'bunpou':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#FBE8D0"/>
+              <rect x="20" y="28" width="44" height="26" rx="8" fill="#C83E2B"/>
+              <text x="42" y="45" text-anchor="middle" fill="#FFFDF9" font-size="13" font-weight="700" font-family="Noto Sans JP">食べる</text>
+              <path d="M68 41H76" stroke="#2A1D18" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="80" y="28" width="40" height="26" rx="8" fill="#F27427"/>
+              <text x="100" y="45" text-anchor="middle" fill="#FFFDF9" font-size="13" font-weight="700" font-family="Noto Sans JP">ます</text>
+              <rect x="30" y="66" width="80" height="26" rx="13" fill="#FFFDF9" stroke="#E0532C" stroke-width="2"/>
+              <text x="70" y="83" text-anchor="middle" fill="#C83E2B" font-size="12" font-weight="800" font-family="Noto Sans JP">食べます</text>
+            </svg>
+          `;
+        case 'sakura-n3':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#FFF3E4"/>
+              <circle cx="70" cy="60" r="36" fill="#FDE0C8"/>
+              <text x="70" y="74" text-anchor="middle" fill="#C83E2B" font-size="44" font-weight="900" font-family="Noto Sans JP">桜</text>
+              <circle cx="30" cy="30" r="6" fill="#F48FB1"/>
+              <circle cx="110" cy="88" r="6" fill="#F48FB1"/>
+            </svg>
+          `;
+        case 'business-n1':
+          return `
+            <svg class="${cls}" viewBox="0 0 140 120" fill="none">
+              <rect width="140" height="120" fill="#F7E3C9"/>
+              <circle cx="70" cy="58" r="36" fill="#C83E2B"/>
+              <text x="70" y="72" text-anchor="middle" fill="#FFFDF9" font-size="40" font-weight="900" font-family="Noto Sans JP">語</text>
+            </svg>
+          `;
+        case 'daruma-win':
+        default:
+          return `
+            <svg class="${cls}" viewBox="0 0 160 140" fill="none">
+              <rect width="160" height="140" rx="24" fill="#FCEAD2"/>
+              <circle cx="80" cy="74" r="42" fill="#C83E2B"/>
+              <ellipse cx="80" cy="66" rx="28" ry="20" fill="#FFFDF9"/>
+              <circle cx="69" cy="65" r="5" fill="#2A1D18"/>
+              <circle cx="91" cy="65" r="5" fill="#2A1D18"/>
+              <path d="M62 56C66 53 72 54 74 57M86 57C88 54 94 53 98 56" stroke="#2A1D18" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M72 76C76 79 84 79 88 76" stroke="#C83E2B" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="80" y="103" text-anchor="middle" fill="#FFE0B2" font-size="16" font-weight="900" font-family="Noto Sans JP">合格</text>
+              <circle cx="30" cy="32" r="5" fill="#F27427"/>
+              <circle cx="132" cy="34" r="6" fill="#E0532C"/>
+            </svg>
+          `;
+      }
+    }
+
+    // =========================================================================
+    // 2. CURRICULUM DATABASE (HIRAGANA/KATAKANA TO JLPT N5–N1 + KANJI POPOVER)
+    // =========================================================================
+
+    const KANJI_DICTIONARY = {
+      '日': { kanji: '日', furigana: 'にち / ひ', meaning: 'Matahari, Hari', onyomi: 'ニチ, ジツ', kunyomi: 'ひ, -び, -か', strokes: 4, level: 'N5', example: '日本 (Nihon) = Jepang' },
+      '本': { kanji: '本', furigana: 'ほん / もと', meaning: 'Buku, Asal, Utama', onyomi: 'ホン', kunyomi: 'もと', strokes: 5, level: 'N5', example: '日本語 (Nihongo) = Bahasa Jepang' },
+      '語': { kanji: '語', furigana: 'ご / かたる', meaning: 'Bahasa, Kata, Bercerita', onyomi: 'ゴ', kunyomi: 'かた.る', strokes: 14, level: 'N5', example: '英語 (Eigo) = Bahasa Inggris' },
+      '学': { kanji: '学', furigana: 'がく / まなぶ', meaning: 'Belajar, Ilmu Pengetahuan', onyomi: 'ガク', kunyomi: 'まな.ぶ', strokes: 8, level: 'N5', example: '学生 (Gakusei) = Pelajar' },
+      '山': { kanji: '山', furigana: 'さん / やま', meaning: 'Gunung', onyomi: 'サン', kunyomi: 'やま', strokes: 3, level: 'N5', example: '富士山 (Fujisan) = Gunung Fuji' },
+      '川': { kanji: '川', furigana: 'せん / かわ', meaning: 'Sungai', onyomi: 'セン', kunyomi: 'かわ', strokes: 3, level: 'N5', example: '山川 (Yamakawa) = Gunung dan Sungai' },
+      '花': { kanji: '花', furigana: 'か / はな', meaning: 'Bunga', onyomi: 'カ', kunyomi: 'はな', strokes: 7, level: 'N5', example: '花見 (Hanami) = Melihat Bunga Sakura' },
+      '神': { kanji: '神', furigana: 'しん / かみ', meaning: 'Dewa, Roh Suci', onyomi: 'シン, ジン', kunyomi: 'かみ', strokes: 9, level: 'N4', example: '神社 (Jinja) = Kuil Shinto' },
+      '社': { kanji: '社', furigana: 'しゃ / やしろ', meaning: 'Kuil, Perusahaan, Masyarakat', onyomi: 'シャ', kunyomi: 'やしろ', strokes: 7, level: 'N4', example: '会社 (Kaisha) = Perusahaan' },
+      '鳥': { kanji: '鳥', furigana: 'ちょう / とり', meaning: 'Burung', onyomi: 'チョウ', kunyomi: 'とり', strokes: 11, level: 'N4', example: '鳥居 (Torii) = Gerbang Kuil' },
+      '食': { kanji: '食', furigana: 'しょく / たべる', meaning: 'Makan, Makanan', onyomi: 'ショク', kunyomi: 'た.べる, く.う', strokes: 9, level: 'N5', example: '食べ物 (Tabemono) = Makanan' },
+      '水': { kanji: '水', furigana: 'すい / みず', meaning: 'Air', onyomi: 'スイ', kunyomi: 'みず', strokes: 4, level: 'N5', example: '水曜日 (Suiyoubi) = Hari Rabu' },
+      '行': { kanji: '行', furigana: 'こう / いく', meaning: 'Pergi, Berjalan, Baris', onyomi: 'コウ, ギョウ', kunyomi: 'い.く, ゆ.く', strokes: 6, level: 'N5', example: '旅行 (Ryokou) = Wisata / Perjalanan' },
+      '見': { kanji: '見', furigana: 'けん / みる', meaning: 'Melihat, Memandang', onyomi: 'ケン', kunyomi: 'み.る', strokes: 7, level: 'N5', example: '見学 (Kengaku) = Studi Banding' },
+      '桜': { kanji: '桜', furigana: 'おう / さくら', meaning: 'Bunga Sakura', onyomi: 'オウ', kunyomi: 'さくら', strokes: 10, level: 'N3', example: '夜桜 (Yozakura) = Sakura di Malam Hari' },
+      '風': { kanji: '風', furigana: 'ふう / かぜ', meaning: 'Angin, Gaya', onyomi: 'フウ', kunyomi: 'かぜ', strokes: 9, level: 'N4', example: '和風 (Wafuu) = Bergaya Jepang' },
+      '夢': { kanji: '夢', furigana: 'む / ゆめ', meaning: 'Mimpi, Cita-cita', onyomi: 'ム', kunyomi: 'ゆめ', strokes: 13, level: 'N3', example: '夢中 (Muchuu) = Terpukau / Fokus' },
+    };
+
+    const MODULES_DATA = [
+      {
+        id: 'hiragana-dasar',
+        title: 'Mengenal Hiragana dari Nol',
+        shortTitle: 'Hiragana Dasar',
+        category: 'Hiragana',
+        level: 'Nol / Dasar',
+        partsCount: 5,
+        artwork: 'hiragana',
+        favorite: true,
+        inProgress: true,
+        synopsis: 'Langkah pertama belajar bahasa Jepang dari nol! Pelajari 46 huruf dasar Hiragana beserta pelafalan native, cara penulisan, dan jembatan keledai visual.',
+        pages: [
+          {
+            jpHtml: `<ruby>あ<rt>a</rt></ruby> ・ <ruby>い<rt>i</rt></ruby> ・ <ruby>う<rt>u</rt></ruby> ・ <ruby>え<rt>e</rt></ruby> ・ <ruby>お<rt>o</rt></ruby><br/>はじめまして、<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('語')"><ruby>語<rt>ご</rt></ruby></span>！`,
+            speechText: 'あ、い、う、え、お。はじめまして、にほんご！',
+            translation: 'A - I - U - E - O. Salam kenal, Bahasa Jepang!',
+            note: 'Kelima huruf vokal ini adalah fondasi seluruh bunyi dalam bahasa Jepang. Klik huruf Kanji bergaris putus di atas untuk melihat detailnya.'
+          },
+          {
+            jpHtml: `<ruby>か<rt>ka</rt></ruby> ・ <ruby>き<rt>ki</rt></ruby> ・ <ruby>く<rt>ku</rt></ruby> ・ <ruby>け<rt>ke</rt></ruby> ・ <ruby>こ<rt>ko</rt></ruby><br/><ruby>こ<rt>ko</rt></ruby><ruby>ん<rt>n</rt></ruby><ruby>に<rt>ni</rt></ruby><ruby>ち<rt>chi</rt></ruby><ruby>は<rt>wa</rt></ruby>！`,
+            speechText: 'か、き、く、け、こ。こんにちは！',
+            translation: 'Ka - Ki - Ku - Ke - Ko. Halo / Selamat siang!',
+            note: 'Partikel は di akhir kata こんにちは dibaca "wa", bukan "ha".'
+          },
+          {
+            jpHtml: `<ruby>さ<rt>sa</rt></ruby> ・ <ruby>し<rt>shi</rt></ruby> ・ <ruby>す<rt>su</rt></ruby> ・ <ruby>せ<rt>se</rt></ruby> ・ <ruby>そ<rt>so</rt></ruby><br/><span class="kanji-token" onclick="openKanjiPopover('桜')"><ruby>桜<rt>さくら</rt></ruby></span>が<ruby>さ<rt>sa</rt></ruby><ruby>き<rt>ki</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>す<rt>su</rt></ruby>。`,
+            speechText: 'さ、し、す、せ、そ。さくらがさきます。',
+            translation: 'Sa - Shi - Su - Se - So. Bunga sakura bermekaran.',
+            note: 'Perhatikan huruf し dibaca "shi" (lembut), bukan "si".'
+          },
+          {
+            jpHtml: `<ruby>た<rt>ta</rt></ruby> ・ <ruby>ち<rt>chi</rt></ruby> ・ <ruby>つ<rt>tsu</rt></ruby> ・ <ruby>て<rt>te</rt></ruby> ・ <ruby>と<rt>to</rt></ruby><br/><span class="kanji-token" onclick="openKanjiPopover('食')"><ruby>食<rt>た</rt></ruby></span><ruby>べ<rt>be</rt></ruby><ruby>ま<rt>ma</rt></ruby><ruby>す<rt>su</rt></ruby>。`,
+            speechText: 'た、ち、つ、て、と。たべます。',
+            translation: 'Ta - Chi - Tsu - Te - To. Saya makan.',
+            note: 'Huruf つ (tsu) diucapkan dengan ujung lidah menyentuh belakang gigi atas.'
+          },
+          {
+            jpHtml: `<ruby>あ<rt>a</rt></ruby><ruby>り<rt>ri</rt></ruby><ruby>が<rt>ga</rt></ruby><ruby>と<rt>to</rt></ruby><ruby>う<rt>u</rt></ruby>！<br/><span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>まな</rt></ruby></span><ruby>び<rt>bi</rt></ruby>の<ruby>第一歩<rt>だいいっぽ</rt></ruby>が<ruby>完了<rt>かんりょう</rt></ruby>しました。`,
+            speechText: 'ありがとう！まなびのだいいっぽがかんりょうしました。',
+            translation: 'Terima kasih! Langkah pertama belajarmu telah selesai.',
+            note: 'Selamat! Kamu sudah mengenal vokal dan baris konsonan awal Hiragana.'
+          }
+        ]
+      },
+      {
+        id: 'tadoku-fushimi',
+        title: 'Petualangan di Kuil Fushimi',
+        shortTitle: 'Tadoku Kuil Fushimi',
+        category: 'Tadoku',
+        level: 'JLPT N5',
+        partsCount: 5,
+        artwork: 'torii-story',
+        favorite: true,
+        inProgress: true,
+        synopsis: 'Cerita pendek interaktif level N5 tentang perjalanan ke Kyoto melewati ribuan gerbang Torii merah yang megah. Klik setiap Kanji untuk membaca artinya!',
+        pages: [
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span>の<ruby>京都<rt>きょうと</rt></ruby>に<ruby>有名<rt>ゆうめい</rt></ruby>な<span class="kanji-token" onclick="openKanjiPopover('神')"><ruby>神<rt>じん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('社')"><ruby>社<rt>じゃ</rt></ruby></span>があります。`,
+            speechText: 'にほんのきょうとにゆうめいなじんじゃがあります。',
+            translation: 'Di Kyoto, Jepang, terdapat sebuah kuil Shinto yang terkenal.',
+            note: 'Pola [Tempat] に [Benda] があります digunakan untuk menyatakan keberadaan benda mati/bangunan.'
+          },
+          {
+            jpHtml: `<ruby>赤<rt>あか</rt></ruby>い<span class="kanji-token" onclick="openKanjiPopover('鳥')"><ruby>鳥<rt>とり</rt></ruby></span><ruby>居<rt>い</rt></ruby>が<span class="kanji-token" onclick="openKanjiPopover('山')"><ruby>山<rt>やま</rt></ruby></span>の<ruby>上<rt>うえ</rt></ruby>まで<ruby>続<rt>つづ</rt></ruby>いています。`,
+            speechText: 'あかいとりいがやまのうえまでつづいています。',
+            translation: 'Gerbang Torii berwarna merah berderet hingga ke atas gunung.',
+            note: 'Partikel まで berarti "sampai / hingga".'
+          },
+          {
+            jpHtml: `<ruby>朝<rt>あさ</rt></ruby><ruby>早<rt>はや</rt></ruby>く<span class="kanji-token" onclick="openKanjiPopover('行')"><ruby>行<rt>い</rt></ruby></span>くと、とても<ruby>静<rt>しず</rt></ruby>かで<ruby>気持<rt>きも</rt></ruby>ちがいいです。`,
+            speechText: 'あさはやくいくと、とてもしずかできもちがいいです。',
+            translation: 'Jika pergi pagi-pagi sekali, suasananya sangat tenang dan nyaman.',
+            note: 'Bentuk kamus kata kerja + と menyatakan konsekuensi alami ("kalau melakukan A, maka B").'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('水')"><ruby>水<rt>みず</rt></ruby></span>で<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってから、<span class="kanji-token" onclick="openKanjiPopover('神')"><ruby>神<rt>かみ</rt></ruby></span>さまにお<ruby>祈<rt>いの</rt></ruby>りします。`,
+            speechText: 'みずでてをあらってから、かみさまにおいのりします。',
+            translation: 'Setelah mencuci tangan dengan air, kita berdoa kepada Dewa.',
+            note: 'Kata kerja bentuk-て + から berarti "setelah melakukan..."'
+          },
+          {
+            jpHtml: `きれいな<span class="kanji-token" onclick="openKanjiPopover('花')"><ruby>花<rt>はな</rt></ruby></span>と<span class="kanji-token" onclick="openKanjiPopover('風')"><ruby>風<rt>かぜ</rt></ruby></span>を<span class="kanji-token" onclick="openKanjiPopover('見')"><ruby>見<rt>み</rt></ruby></span>て、<ruby>楽<rt>たの</rt></ruby>しい<ruby>一日<rt>いちにち</rt></ruby>でした。`,
+            speechText: 'きれいなはなとかぜをみて、たのしいいちにちでした。',
+            translation: 'Melihat bunga indah dan angin sepoi-sepoi, sungguh hari yang menyenangkan.',
+            note: 'Selesai membaca Tadoku N5! Kamu telah menguasai 8 Kanji dasar dalam konteks cerita.'
+          }
+        ]
+      },
+      {
+        id: 'kanji-alam-n5',
+        title: 'Hafalan Kanji Alam & Waktu',
+        shortTitle: 'Kanji Alam N5',
+        category: 'Kanji',
+        level: 'JLPT N5',
+        partsCount: 5,
+        artwork: 'kanji-n5',
+        favorite: true,
+        inProgress: false,
+        synopsis: 'Kuasai Kanji piktograf (gambar alam) paling mendasar seperti Gunung, Sungai, Matahari, Air, dan Bunga lengkap dengan Onyomi & Kunyomi.',
+        pages: [
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('山')"><ruby>山<rt>やま</rt></ruby></span> — <ruby>富士山<rt>ふじさん</rt></ruby>は<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span>で<ruby>一番<rt>いちばん</rt></ruby><ruby>高<rt>たか</rt></ruby>い<span class="kanji-token" onclick="openKanjiPopover('山')"><ruby>山<rt>やま</rt></ruby></span>です。`,
+            speechText: 'やま。ふじさんはにほんでいちばんたかいやまです。',
+            translation: 'Gunung — Gunung Fuji adalah gunung tertinggi di Jepang.',
+            note: 'Bentuk Kanji 山 berasal dari gambar tiga puncak gunung.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('川')"><ruby>川<rt>かわ</rt></ruby></span> — <span class="kanji-token" onclick="openKanjiPopover('川')"><ruby>川<rt>かわ</rt></ruby></span>の<span class="kanji-token" onclick="openKanjiPopover('水')"><ruby>水<rt>みず</rt></ruby></span>はとてもきれいです。`,
+            speechText: 'かわ。かわのみずはとてもきれいです。',
+            translation: 'Sungai — Air sungai sangat bersih dan jernih.',
+            note: 'Tiga garis vertikal pada 川 melambangkan aliran air sungai.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('花')"><ruby>花<rt>はな</rt></ruby></span> — <ruby>春<rt>はる</rt></ruby>になると、<span class="kanji-token" onclick="openKanjiPopover('桜')"><ruby>桜<rt>さくら</rt></ruby></span>の<span class="kanji-token" onclick="openKanjiPopover('花<rt>はな</rt></ruby></span>が<ruby>咲<rt>さ</rt></ruby>きます。`,
+            speechText: 'はな。はるになると、さくらのはながさきます。',
+            translation: 'Bunga — Ketika musim semi tiba, bunga sakura bermekaran.',
+            note: 'Bagian atas Kanji 花 adalah radikal rumput/tanaman (艹).'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>まな</rt></ruby></span> — <ruby>毎日<rt>まいにち</rt></ruby><span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('語')"><ruby>語<rt>ご</rt></ruby></span>を<span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>まな</rt></ruby></span>びます。`,
+            speechText: 'まなぶ。まいにちにほんごをまなびます。',
+            translation: 'Belajar — Setiap hari saya belajar bahasa Jepang.',
+            note: '学 digunakan dalam kata 学生 (pelajar) dan 学校 (sekolah).'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('夢')"><ruby>夢<rt>ゆめ</rt></ruby></span> — <span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span>へ<span class="kanji-token" onclick="openKanjiPopover('行')"><ruby>行<rt>い</rt></ruby></span>くのが<ruby>私<rt>わたし</rt></ruby>の<span class="kanji-token" onclick="openKanjiPopover('夢')"><ruby>夢<rt>ゆめ</rt></ruby></span>です。`,
+            speechText: 'ゆめ。にほんへいくのがわたしのゆめです。',
+            translation: 'Mimpi — Pergi ke Jepang adalah impian saya.',
+            note: 'Hebat! Kamu baru saja menyelesaikan modul Kanji Alam & Waktu.'
+          }
+        ]
+      },
+      {
+        id: 'bunpou-sopansantun',
+        title: 'Bunpou Dasar: Bentuk-て & Izin',
+        shortTitle: 'Bunpou Bentuk-て',
+        category: 'Bunpou',
+        level: 'JLPT N5',
+        partsCount: 5,
+        artwork: 'bunpou',
+        favorite: false,
+        inProgress: false,
+        synopsis: 'Pahami rumus tata bahasa paling penting di level N5: cara meminta izin (~てもいいですか) dan menyatakan larangan sopan (~てはいけません).',
+        pages: [
+          {
+            jpHtml: `ここで<span class="kanji-token" onclick="openKanjiPopover('食')"><ruby>食<rt>た</rt></ruby></span>べてもいいですか。`,
+            speechText: 'ここでたべてもいいですか。',
+            translation: 'Bolehkah saya makan di sini?',
+            note: 'Rumus: [Kata Kerja Bentuk-て] + もいいですか = "Bolehkah saya melakukan...?"'
+          },
+          {
+            jpHtml: `はい、<span class="kanji-token" onclick="openKanjiPopover('食')"><ruby>食<rt>た</rt></ruby></span>べてもいいですよ。どうぞ！`,
+            speechText: 'はい、たべてもいいですよ。どうぞ！',
+            translation: 'Ya, boleh makan di sini kok. Silakan!',
+            note: 'Partikel よ di akhir kalimat memberikan nuansa ramah dan meyakinkan lawan bicara.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('神')"><ruby>神<rt>じん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('社')"><ruby>社<rt>じゃ</rt></ruby></span>の<ruby>中<rt>なか</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってはいけません。`,
+            speechText: 'じんじゃのなかでしゃしんをとってはいけません。',
+            translation: 'Tidak boleh mengambil foto di dalam area utama kuil.',
+            note: 'Rumus: [Kata Kerja Bentuk-て] + はいけません = "Tidak boleh melakukan..."'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('水')"><ruby>水<rt>みず</rt></ruby></span>を<ruby>飲<rt>の</rt></ruby>んでもいいですか。`,
+            speechText: 'みずをのんでもいいですか。',
+            translation: 'Bolehkah saya minum air?',
+            note: 'Kata kerja 飲む (nomu) berubah menjadi 飲んで (nonde) dalam bentuk-て.'
+          },
+          {
+            jpHtml: `よくできました！<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('語')"><ruby>語<rt>ご</rt></ruby></span>の<ruby>文法<rt>ぶんぽう</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>ですね。`,
+            speechText: 'よくできました！にほんごのぶんぽうがじょうずですね。',
+            translation: 'Bagus sekali! Tata bahasa Jepangmu sudah mahir ya.',
+            note: 'Modul Bunpou Bentuk-て selesai!'
+          }
+        ]
+      },
+      {
+        id: 'sakura-n3',
+        title: 'Nuansa Musim & Kanji Menengah',
+        shortTitle: 'Kanji & Budaya N3',
+        category: 'Kanji',
+        level: 'JLPT N3',
+        partsCount: 5,
+        artwork: 'sakura-n3',
+        favorite: false,
+        inProgress: false,
+        synopsis: 'Tingkatkan kemampuan membaca ke level menengah (JLPT N3) dengan kosakata bernuansa budaya Jepang dan Kanji gabungan.',
+        pages: [
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('桜')"><ruby>桜<rt>さくら</rt></ruby></span>の<span class="kanji-token" onclick="openKanjiPopover('花')"><ruby>花<rt>はな</rt></ruby></span>びらが<span class="kanji-token" onclick="openKanjiPopover('風')"><ruby>風<rt>かぜ</rt></ruby></span>に<ruby>舞<rt>ま</rt></ruby>っています。`,
+            speechText: 'さくらのはなびらがかぜにまっています。',
+            translation: 'Kelopak bunga sakura menari-nari tertiup angin.',
+            note: 'Kata kerja 舞う (mau) sering dipakai secara puitis untuk kelopak bunga atau salju yang melayang.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span>の<span class="kanji-token" onclick="openKanjiPopover('風')"><ruby>風<rt>ふう</rt></ruby></span><ruby>景<rt>けい</rt></ruby>は<ruby>四季<rt>しき</rt></ruby>によって<ruby>変<rt>か</rt></ruby>わります。`,
+            speechText: 'にほんのふうけいはしきによってかわります。',
+            translation: 'Pemandangan Jepang berubah tergantung pada keempat musimnya.',
+            note: 'Pola N3: ～によって berarti "tergantung pada / berbeda-beda sesuai..."'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('夢')"><ruby>夢<rt>ゆめ</rt></ruby></span>を<ruby>叶<rt>かな</rt></ruby>えるために、<ruby>毎日<rt>まいにち</rt></ruby><ruby>努力<rt>どりょく</rt></ruby>しています。`,
+            speechText: 'ゆめをかなえるために、まいにちどりょくしています。',
+            translation: 'Demi mewujudkan mimpi, saya berusaha keras setiap hari.',
+            note: 'Pola ～ために menyatakan tujuan yang jelas ("demi / untuk").'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>がく</rt></ruby></span><ruby>習<rt>しゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けることで、<span class="kanji-token" onclick="openKanjiPopover('語')"><ruby>語<rt>ご</rt></ruby></span><ruby>彙<rt>い</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えます。`,
+            speechText: 'がくしゅうをつづけることで、ごいがふえます。',
+            translation: 'Dengan terus belajar, kosakata akan bertambah.',
+            note: 'Pola ～ことで menyatakan cara atau sarana ("dengan melakukan...").'
+          },
+          {
+            jpHtml: `おめでとうございます！N3レベルの<ruby>読解<rt>どっかい</rt></ruby>をクリアしました。`,
+            speechText: 'おめでとうございます！エヌさんレベルのどっかいをクリアしました。',
+            translation: 'Selamat! Kamu telah menuntaskan bacaan level N3.',
+            note: 'Siap melangkah menuju level mahir N2 dan N1!'
+          }
+        ]
+      },
+      {
+        id: 'expert-n1',
+        title: 'Wacana & Kanji Tingkat Ahli',
+        shortTitle: 'Wacana Expert N1',
+        category: 'Tadoku',
+        level: 'JLPT N1',
+        partsCount: 5,
+        artwork: 'business-n1',
+        favorite: false,
+        inProgress: false,
+        synopsis: 'Bacaan tingkat lanjut (JLPT N2–N1) yang mengasah pemahaman nuansa bahasa formal, idiom Kanji, dan ekspresi akademis Jepang.',
+        pages: [
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('語')"><ruby>語<rt>ご</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>がく</rt></ruby></span>の<ruby>習得<rt>しゅうとく</rt></ruby>には、<ruby>継続<rt>けいぞく</rt></ruby>こそが<ruby>不可欠<rt>ふかけつ</rt></ruby>である。`,
+            speechText: 'ごがくのしゅうとくには、けいぞくこそがふかけつである。',
+            translation: 'Dalam penguasaan bahasa, konsistensi adalah hal yang mutlak diperlukan.',
+            note: 'Partikel penegas N1: ～こそが menekankan bahwa hal tersebutlah yang paling utama.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('日')"><ruby>日<rt>に</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('本')"><ruby>本<rt>ほん</rt></ruby></span>の<ruby>伝統<rt>でんとう</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>く<ruby>理解<rt>りかい</rt></ruby>する。`,
+            speechText: 'にほんのでんとうぶんかをふかくりかいする。',
+            translation: 'Memahami budaya tradisional Jepang secara mendalam.',
+            note: '伝統文化 (dentou bunka) = budaya tradisional.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('神')"><ruby>神<rt>しん</rt></ruby></span><span class="kanji-token" onclick="openKanjiPopover('社')"><ruby>社<rt>しゃ</rt></ruby></span>仏閣の<ruby>建築<rt>けんちく</rt></ruby>には、<ruby>自然<rt>しぜん</rt></ruby>との<ruby>調和<rt>ちょうわ</rt></ruby>が<span class="kanji-token" onclick="openKanjiPopover('見')"><ruby>見<rt>み</rt></ruby></span>られる。`,
+            speechText: 'じんしゃぶっかくのけんちくには、しぜんとのちょうわがみにられる。',
+            translation: 'Pada arsitektur kuil Shinto dan Buddha, terlihat keharmonisan dengan alam.',
+            note: '～が見られる merupakan bentuk pasif netral yang lazim dalam artikel ilmiah/budaya.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('夢')"><ruby>夢<rt>ゆめ</rt></ruby></span>に<ruby>向<rt>む</rt></ruby>かって<ruby>一歩<rt>いっぽ</rt></ruby>ずつ<ruby>前進<rt>ぜんしん</rt></ruby>しよう。`,
+            speechText: 'ゆめにむかっていっぽずつぜんしんしよう。',
+            translation: 'Mari melangkah maju selangkah demi selangkah menuju impian.',
+            note: '一歩ずつ (ippo zutsu) = selangkah demi selangkah.'
+          },
+          {
+            jpHtml: `<span class="kanji-token" onclick="openKanjiPopover('学')"><ruby>学<rt>まな</rt></ruby></span>びに<ruby>終<rt>お</rt></ruby>わりはない。<ruby>今日<rt>きょう</rt></ruby>も<ruby>素晴<rt>すば</rt></ruby>らしい<ruby>旅<rt>たび</rt></ruby>を！`,
+            speechText: 'まなびにおわりはない。きょうもすばらしいたびを！',
+            translation: 'Belajar tidak mengenal kata akhir. Semoga perjalanan belajarmu hari ini luar biasa!',
+            note: 'Luar biasa! Kamu telah menuntaskan seluruh contoh modul dari Nol hingga N1.'
+          }
+        ]
+      }
+    ];
+
+    const INTERACTIVE_KANA_KANJI = [
+      { char: 'あ', romaji: 'a', type: 'Hiragana', strokes: 3, meaning: 'Vokal A (Dasar)' },
+      { char: 'い', romaji: 'i', type: 'Hiragana', strokes: 2, meaning: 'Vokal I (Dasar)' },
+      { char: 'う', romaji: 'u', type: 'Hiragana', strokes: 2, meaning: 'Vokal U (Dasar)' },
+      { char: 'え', romaji: 'e', type: 'Hiragana', strokes: 2, meaning: 'Vokal E (Dasar)' },
+      { char: 'お', romaji: 'o', type: 'Hiragana', strokes: 3, meaning: 'Vokal O (Dasar)' },
+      { char: 'カ', romaji: 'ka', type: 'Katakana', strokes: 2, meaning: 'Katakana KA' },
+      { char: 'サ', romaji: 'sa', type: 'Katakana', strokes: 3, meaning: 'Katakana SA' },
+      { char: '日', romaji: 'nichi / hi', type: 'Kanji N5', strokes: 4, meaning: 'Matahari / Hari' },
+      { char: '本', romaji: 'hon / moto', type: 'Kanji N5', strokes: 5, meaning: 'Buku / Asal' },
+      { char: '語', romaji: 'go / kataru', type: 'Kanji N5', strokes: 14, meaning: 'Bahasa / Kata' },
+      { char: '学', romaji: 'gaku / manabu', type: 'Kanji N5', strokes: 8, meaning: 'Belajar / Ilmu' },
+      { char: '山', romaji: 'san / yama', type: 'Kanji N5', strokes: 3, meaning: 'Gunung' },
+      { char: '花', romaji: 'ka / hana', type: 'Kanji N5', strokes: 7, meaning: 'Bunga' },
+      { char: '桜', romaji: 'ou / sakura', type: 'Kanji N3', strokes: 10, meaning: 'Bunga Sakura' },
+      { char: '夢', romaji: 'mu / yume', type: 'Kanji N3', strokes: 13, meaning: 'Mimpi / Cita-cita' },
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+
+    const appState = {
+      currentScreen: 'splash', // splash, auth-choice, login, register, beranda, koleksi, favorit, detail, belajar, pencarian, selesai, tentang, akun
+      user: {
+        name: 'Alya Pratama',
+        email: 'alya.belajar@nihongo.id',
+      },
+      selectedModuleId: 'tadoku-fushimi',
+      lessonPageIndex: 0, // 0..4 (represents 1/5 .. 5/5)
+      showFurigana: true,
+      speechRate: 1.0,
+      searchQuery: '',
+      koleksiFilter: 'Semua',
+      completedIds: ['hiragana-dasar'],
+      historyIds: ['tadoku-fushimi', 'hiragana-dasar'],
+    };
+
+    const SCREEN_LIST = [
+      { id: 'splash', label: '1. Splash' },
+      { id: 'auth-choice', label: '2. Masuk/Daftar' },
+      { id: 'login', label: '3. Masuk' },
+      { id: 'register', label: '4. Daftar' },
+      { id: 'beranda', label: '5. Beranda' },
+      { id: 'drawer', label: '6. Menu Kategori' },
+      { id: 'koleksi', label: '7. Koleksi N5–N1' },
+      { id: 'favorit', label: '8. Favorit' },
+      { id: 'detail', label: '9. Detail Materi' },
+      { id: 'belajar', label: '10. Belajar Interaktif' },
+      { id: 'pencarian', label: '11. Pencarian' },
+      { id: 'selesai', label: '12. Selesai' },
+      { id: 'tentang', label: '13. Tentang Kami' },
+      { id: 'akun', label: '14. Profil/Akun' },
+    ];
+
+    // =========================================================================
+    // 4. AUDIO (WEB SPEECH API - JA-JP) & TOAST HELPERS
+    // =========================================================================
+
+    function speakJapanese(text, rate = appState.speechRate) {
+      showToast(`🔊 Memutar suara Jepang (${rate}x)...`);
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'ja-JP';
+          utterance.rate = rate;
+          const voices = window.speechSynthesis.getVoices();
+          const jpVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes('ja'));
+          if (jpVoice) utterance.voice = jpVoice;
+          window.speechSynthesis.speak(utterance);
+        }
+      } catch (err) {
+        console.warn('SpeechSynthesis unavailable:', err);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('phone-toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, DRAWER & KANJI POPOVER CONTROLLERS
+    // =========================================================================
+
+    function navigateTo(screenId, options = {}) {
+      if (screenId === 'drawer') {
+        if (!['beranda', 'koleksi', 'favorit', 'akun'].includes(appState.currentScreen)) {
+          appState.currentScreen = 'beranda';
+          renderApp();
+        }
+        toggleMenuDrawer(true);
+        updateTopPills('drawer');
+        return;
+      }
+
+      toggleMenuDrawer(false);
+      closeKanjiPopover();
+
+      if (options.moduleId) {
+        appState.selectedModuleId = options.moduleId;
+        if (!appState.historyIds.includes(options.moduleId)) {
+          appState.historyIds.unshift(options.moduleId);
+        }
+      }
+      if (typeof options.pageIndex === 'number') {
+        appState.lessonPageIndex = options.pageIndex;
+      }
+
+      appState.currentScreen = screenId;
+      renderApp();
+      const viewport = document.getElementById('app-viewport');
+      if (viewport) viewport.scrollTop = 0;
+    }
+
+    function toggleMenuDrawer(open) {
+      const overlay = document.getElementById('menu-drawer-overlay');
+      if (!overlay) return;
+      if (open) {
+        overlay.classList.remove('hidden');
+        updateTopPills('drawer');
+      } else {
+        overlay.classList.add('hidden');
+        updateTopPills(appState.currentScreen);
+      }
+    }
+
+    function selectCategoryFilter(filterName) {
+      appState.koleksiFilter = filterName;
+      toggleMenuDrawer(false);
+      navigateTo('koleksi');
+    }
+
+    function toggleFavorite(moduleId, event) {
+      if (event) event.stopPropagation();
+      const mod = MODULES_DATA.find((m) => m.id === moduleId);
+      if (!mod) return;
+      mod.favorite = !mod.favorite;
+      showToast(mod.favorite ? `❤️ "${mod.shortTitle}" disimpan ke Favorit` : `💔 Dihapus dari Favorit`);
+      renderApp();
+    }
+
+    function openKanjiPopover(kanjiChar) {
+      const entry = KANJI_DICTIONARY[kanjiChar];
+      const overlay = document.getElementById('kanji-popover-overlay');
+      const card = document.getElementById('kanji-popover-card');
+      if (!entry || !overlay || !card) return;
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Hanko Stamp Styled Kanji Box -->
+            <div class="w-16 h-16 rounded-2xl bg-jp-gradient text-rice flex flex-col items-center justify-center shadow-md border-2 border-[#FFE0B2] shrink-0">
+              <span class="text-3xl font-black font-jp leading-none">${entry.kanji}</span>
+              <span class="text-[9px] font-bold uppercase tracking-wider mt-1 opacity-90">${entry.level}</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-torii">Detail Kanji • ${entry.strokes} Coretan</span>
+              <h4 class="text-lg font-extrabold text-sumi leading-tight">${entry.meaning}</h4>
+              <p class="text-xs font-semibold text-sumiMuted mt-0.5">Cara baca: <span class="text-vermilion font-bold">${entry.furigana}</span></p>
+            </div>
+          </div>
+          <button onclick="closeKanjiPopover()" class="w-8 h-8 rounded-full bg-washi border border-sand text-sumi font-bold text-xs hover:bg-vermilion hover:text-white transition">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mt-3.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-washi border border-sand">
+            <span class="text-[10px] font-bold uppercase text-sumiMuted block">Onyomi (音読み)</span>
+            <span class="font-bold text-sumi font-jp">${entry.onyomi}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-washi border border-sand">
+            <span class="text-[10px] font-bold uppercase text-sumiMuted block">Kunyomi (訓読み)</span>
+            <span class="font-bold text-sumi font-jp">${entry.kunyomi}</span>
+          </div>
+        </div>
+
+        <div class="mt-2.5 p-2.5 rounded-xl bg-sand/45 border border-sand flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-sumiMuted block">Contoh Kata (Jukugo)</span>
+            <span class="text-xs font-bold text-sumi">${entry.example}</span>
+          </div>
+          <button onclick="speakJapanese('${entry.kanji}')" class="px-3 py-2 rounded-xl bg-vermilion text-white text-xs font-bold shadow-xs hover:bg-torii transition shrink-0">
+            🔊 Suara
+          </button>
+        </div>
+      `;
+
+      overlay.classList.remove('hidden');
+      speakJapanese(entry.kanji, 0.9);
+    }
+
+    function closeKanjiPopover() {
+      const overlay = document.getElementById('kanji-popover-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function toggleBrandKit(open) {
+      const modal = document.getElementById('brand-kit-modal');
+      if (!modal) return;
+      modal.classList.toggle('hidden', !open);
+    }
+
+    // =========================================================================
+    // 6. REUSABLE MODULE CARD COMPONENT (FAITHFUL TO PROTOTYPE CARD DESIGN)
+    // =========================================================================
+
+    function renderModuleCard(mod, showHeart = true) {
+      return `
+        <div onclick="navigateTo('detail', { moduleId: '${mod.id}' })"
+             class="group cursor-pointer rounded-[22px] overflow-hidden border-2 border-vermilion/85 bg-vermilion shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+          <!-- Top Square Japanese Artwork Box -->
+          <div class="relative aspect-[1.08/1] bg-rice overflow-hidden">
+            ${getJapaneseArtworkSVG(mod.artwork)}
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-rice/95 border border-sand text-[10px] font-extrabold text-torii shadow-2xs">
+              ${mod.level}
+            </span>
+            ${showHeart ? `
+              <button onclick="toggleFavorite('${mod.id}', event)"
+                      class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rice/95 border border-sand flex items-center justify-center text-xs shadow-2xs hover:scale-110 transition"
+                      aria-label="Simpan Favorit">
+                ${mod.favorite ? '❤️' : '🤍'}
+              </button>
+            ` : ''}
+          </div>
+          <!-- Bottom Solid Red-Orange (#E0532C) Strip (Faithful to Prototype.pdf) -->
+          <div class="bg-vermilion px-2.5 py-2.5 text-rice flex-1 flex flex-col justify-between">
+            <h4 class="font-bold text-xs leading-snug line-clamp-2">${mod.title}</h4>
+            <div class="mt-1.5 flex items-center justify-between text-[10px] text-rice/90 font-semibold">
+              <span>${mod.category}</span>
+              <span>${mod.partsCount} Bagian →</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. RENDER ALL 13+ RECREATED SCREENS
+    // =========================================================================
+
+    function renderApp() {
+      const viewport = document.getElementById('app-viewport');
+      const statusBar = document.getElementById('phone-statusbar');
+      const bottomNav = document.getElementById('bottom-nav');
+      const screen = appState.currentScreen;
+
+      updateTopPills(screen);
+
+      // Adjust Status Bar theme based on screen background
+      const darkHeaderScreens = ['splash', 'beranda'];
+      if (darkHeaderScreens.includes(screen)) {
+        statusBar.className = 'relative z-30 flex items-center justify-between px-6 pt-2.5 pb-1.5 text-[11px] font-bold select-none bg-[#C83E2B] text-rice';
+      } else {
+        statusBar.className = 'relative z-30 flex items-center justify-between px-6 pt-2.5 pb-1.5 text-[11px] font-bold select-none bg-washi text-sumi';
+      }
+
+      // Toggle Bottom Nav Bar visibility (shown on main 4 tabs)
+      const tabScreens = ['beranda', 'koleksi', 'favorit', 'akun'];
+      if (tabScreens.includes(screen)) {
+        bottomNav.classList.remove('hidden');
+        bottomNav.innerHTML = [
+          { id: 'beranda', label: 'Beranda', icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z' },
+          { id: 'koleksi', label: 'Koleksi', icon: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 3h8M8 12h8M8 16h5' },
+          { id: 'favorit', label: 'Favorit', icon: 'M12 20.5s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.7A5.2 5.2 0 0 1 21 11.5c-2 4.5-9 9-9 9z' },
+          { id: 'akun', label: 'Akun', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0' },
+        ].map((tab) => {
+          const active = screen === tab.id;
+          return `
+            <button onclick="navigateTo('${tab.id}')" class="flex flex-col items-center justify-center py-1 rounded-2xl transition ${active ? 'text-vermilion bg-vermilion/10' : 'text-sumiMuted hover:text-sumi'}">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${active ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="${tab.icon}" />
+              </svg>
+              <span class="text-[10px] font-bold mt-0.5">${tab.label}</span>
+            </button>
+          `;
+        }).join('');
+      } else {
+        bottomNav.classList.add('hidden');
+      }
+
+      // Render Active Screen HTML
+      switch (screen) {
+        // -------------------------------------------------------------------
+        // SCREEN 1: SPLASH SCREEN
+        // -------------------------------------------------------------------
+        case 'splash':
+          viewport.innerHTML = `
+            <div onclick="navigateTo('auth-choice')" class="flex-1 bg-jp-pattern-vermilion flex flex-col items-center justify-between p-7 cursor-pointer select-none screen-enter">
+              <div class="relative z-10 mt-6">
+                <span class="px-3.5 py-1 rounded-full bg-rice/20 border border-rice/35 text-rice text-[11px] font-bold tracking-wide">
+                  Hiragana • Katakana • Bunpou • Kanji N5–N1
+                </span>
+              </div>
+
+              <div class="relative z-10 my-auto">
+                ${getNihonGoLogoSVG('splash')}
+              </div>
+
+              <div class="relative z-10 w-full flex flex-col items-center gap-3 mb-4">
+                <button onclick="event.stopPropagation(); navigateTo('auth-choice')"
+                        class="w-full py-3.5 rounded-full bg-rice text-torii font-extrabold text-sm shadow-xl hover:scale-[1.02] active:scale-95 transition">
+                  Mulai Belajar →
+                </button>
+                <span class="text-[11px] text-rice/85 font-medium">Ketuk layar untuk melanjutkan</span>
+              </div>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 2: PILIH MASUK / DAFTAR (Wireframe Page 1 Left)
+        // -------------------------------------------------------------------
+        case 'auth-choice':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream flex flex-col items-center justify-between p-7 screen-enter">
+              <div class="w-full flex justify-start">
+                <button onclick="navigateTo('splash')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold text-sm hover:border-vermilion transition">←</button>
+              </div>
+
+              <!-- Centered Circular Logo Badge (Wireframe Page 1) -->
+              <div class="flex flex-col items-center text-center my-auto">
+                ${getNihonGoLogoSVG('badge')}
+                <h2 class="mt-5 text-xl font-extrabold text-sumi">Selamat Datang di NihonGo!</h2>
+                <p class="mt-1.5 text-xs text-sumiMuted max-w-[260px] leading-relaxed">
+                  Belajar bahasa Jepang terstruktur dari nol hingga mahir tanpa tekanan skor.
+                </p>
+
+                <!-- Two Pill Buttons: MASUK & DAFTAR -->
+                <div class="w-full max-w-[270px] mt-8 space-y-3.5">
+                  <button onclick="navigateTo('login')"
+                          class="w-full py-3.5 rounded-full bg-jp-gradient text-rice font-extrabold text-sm tracking-wide shadow-md hover:opacity-95 transition">
+                    MASUK
+                  </button>
+                  <button onclick="navigateTo('register')"
+                          class="w-full py-3.5 rounded-full bg-rice border-2 border-torii text-torii font-extrabold text-sm tracking-wide hover:bg-torii/5 transition">
+                    DAFTAR
+                  </button>
+                </div>
+              </div>
+
+              <button onclick="navigateTo('beranda')" class="text-xs font-bold text-sumiMuted hover:text-vermilion underline underline-offset-4 mb-2">
+                Masuk Langsung ke Beranda (Mode Tamu)
+              </button>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 3: LOGIN / MASUK (Wireframe Page 1 Right)
+        // -------------------------------------------------------------------
+        case 'login':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream flex flex-col items-center justify-between p-7 screen-enter">
+              <div class="w-full flex items-center justify-between">
+                <button onclick="navigateTo('auth-choice')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold text-sm hover:border-vermilion transition">←</button>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted">Masuk Akun</span>
+                <div class="w-9"></div>
+              </div>
+
+              <form onsubmit="handleLoginSubmit(event)" class="w-full max-w-[280px] flex flex-col items-center my-auto">
+                ${getNihonGoLogoSVG('badge')}
+                <h2 class="mt-4 text-lg font-extrabold text-sumi">Lanjutkan Belajarmu</h2>
+
+                <div class="w-full mt-7 space-y-3.5">
+                  <input id="login-email" type="email" required value="${appState.user.email}" placeholder="EMAIL"
+                         class="w-full px-5 py-3.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-bold text-sumi placeholder:text-sumiMuted/70 text-center transition" />
+                  <input id="login-pass" type="password" required value="nihongo123" placeholder="PASSWORD"
+                         class="w-full px-5 py-3.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-bold text-sumi placeholder:text-sumiMuted/70 text-center transition" />
+                  <button type="submit"
+                          class="w-full py-3.5 rounded-full bg-jp-gradient text-rice font-extrabold text-sm tracking-wide shadow-md hover:opacity-95 transition">
+                    MASUK
+                  </button>
+                </div>
+              </form>
+
+              <p class="text-xs text-sumiMuted mb-2">
+                Belum punya akun? <button onclick="navigateTo('register')" class="font-extrabold text-torii hover:underline">Daftar sekarang</button>
+              </p>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 4: REGISTER / DAFTAR (Wireframe Page 2)
+        // -------------------------------------------------------------------
+        case 'register':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream flex flex-col items-center justify-between p-7 screen-enter">
+              <div class="w-full flex items-center justify-between">
+                <button onclick="navigateTo('auth-choice')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold text-sm hover:border-vermilion transition">←</button>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted">Daftar Akun Baru</span>
+                <div class="w-9"></div>
+              </div>
+
+              <form onsubmit="handleRegisterSubmit(event)" class="w-full max-w-[280px] flex flex-col items-center my-auto">
+                ${getNihonGoLogoSVG('badge')}
+                <h2 class="mt-4 text-lg font-extrabold text-sumi">Mulai Perjalanan N5–N1</h2>
+
+                <div class="w-full mt-6 space-y-3">
+                  <input id="reg-name" type="text" required placeholder="NAMA AKUN"
+                         class="w-full px-5 py-3.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-bold text-sumi placeholder:text-sumiMuted/70 text-center transition" />
+                  <input id="reg-email" type="email" required placeholder="EMAIL"
+                         class="w-full px-5 py-3.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-bold text-sumi placeholder:text-sumiMuted/70 text-center transition" />
+                  <input id="reg-pass" type="password" required placeholder="PASSWORD"
+                         class="w-full px-5 py-3.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-bold text-sumi placeholder:text-sumiMuted/70 text-center transition" />
+                  <button type="submit"
+                          class="w-full py-3.5 rounded-full bg-jp-gradient text-rice font-extrabold text-sm tracking-wide shadow-md hover:opacity-95 transition">
+                    DAFTAR
+                  </button>
+                </div>
+              </form>
+
+              <p class="text-xs text-sumiMuted mb-2">
+                Sudah punya akun? <button onclick="navigateTo('login')" class="font-extrabold text-torii hover:underline">Masuk</button>
+              </p>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 5: BERANDA / HOMEPAGE (Wireframe Page 3 + Prototype Page 1 Right)
+        // -------------------------------------------------------------------
+        case 'beranda':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-vermilion flex flex-col screen-enter">
+              <!-- Top Bar: NihonGo! Logo + Search & Hamburger Icons -->
+              <div class="relative z-10 px-5 pt-3 pb-2 flex items-center justify-between">
+                ${getNihonGoLogoSVG('light-on-dark')}
+                <div class="flex items-center gap-2">
+                  <button onclick="navigateTo('pencarian')" class="w-9 h-9 rounded-full bg-rice/15 hover:bg-rice/25 text-rice flex items-center justify-center transition" aria-label="Pencarian">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  </button>
+                  <button onclick="toggleMenuDrawer(true)" class="w-9 h-9 rounded-full bg-rice/15 hover:bg-rice/25 text-rice flex items-center justify-center transition" aria-label="Menu Kategori">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hero Banner (Split Left Text + Right Custom Japanese Vector Art) -->
+              <div class="relative z-10 px-5 pt-2 pb-5 grid grid-cols-12 items-center gap-2">
+                <div class="col-span-7 text-rice">
+                  <h2 class="text-[21px] font-extrabold leading-[1.18] tracking-tight">
+                    Kuasai Bahasa Jepang dari Nol
+                  </h2>
+                  <p class="mt-2 text-[11px] leading-relaxed text-rice/90 font-medium">
+                    Belajar Hiragana, Katakana, Bunpou, Kotoba, hingga Kanji N5–N1 secara interaktif.
+                  </p>
+                </div>
+                <div class="col-span-5">
+                  ${getJapaneseArtworkSVG('fuji-hero')}
+                </div>
+              </div>
+
+              <!-- Rounded Light-Cream Bottom Sheet Container ("Materi Pilihan") -->
+              <div class="relative z-10 flex-1 bg-jp-pattern-cream rounded-t-[32px] px-5 pt-5 pb-6 shadow-[0_-8px_24px_rgba(42,29,24,0.12)]">
+                <!-- Quick JLPT & Kana Strip -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-2 border-b border-sand/80">
+                  ${['Hiragana', 'Katakana', 'N5', 'N4', 'N3', 'N2', 'N1'].map((lvl) => `
+                    <button onclick="selectCategoryFilter('${lvl}')"
+                            class="px-3 py-1 rounded-full bg-rice border border-sand hover:border-vermilion hover:text-vermilion text-[11px] font-extrabold text-sumi shrink-0 transition">
+                      ${lvl}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-extrabold text-sumi">Materi Pilihan</h3>
+                  <button onclick="navigateTo('koleksi')" class="text-xs font-bold text-vermilion hover:underline">Lihat Semua →</button>
+                </div>
+
+                <!-- 2-Column Module Card Grid (Top Artwork + Solid Red-Orange Bottom Strip) -->
+                <div class="grid grid-cols-2 gap-3">
+                  ${MODULES_DATA.slice(0, 4).map((m) => renderModuleCard(m)).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 7: KOLEKSI MATERI (N5-N1 & INTERACTIVE KANA/KANJI AUDIO GRID)
+        // -------------------------------------------------------------------
+        case 'koleksi':
+          const filters = ['Semua', 'Hiragana', 'Katakana', 'N5', 'N4', 'N3', 'N2', 'N1', 'Bunpou', 'Kanji', 'Tadoku'];
+          const filteredModules = MODULES_DATA.filter((m) => {
+            if (appState.koleksiFilter === 'Semua') return true;
+            if (appState.koleksiFilter === 'Katakana') return m.category === 'Hiragana';
+            if (['N5', 'N4', 'N3', 'N2', 'N1'].includes(appState.koleksiFilter)) {
+              return m.level.includes(appState.koleksiFilter) || (appState.koleksiFilter === 'N5' && m.level.includes('Nol'));
+            }
+            return m.category === appState.koleksiFilter;
+          });
+
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 screen-enter">
+              <!-- Top Header -->
+              <div class="flex items-center justify-between mb-3">
+                ${getNihonGoLogoSVG('default')}
+                <div class="flex items-center gap-2">
+                  <button onclick="navigateTo('pencarian')" class="w-8 h-8 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi">🔍</button>
+                  <button onclick="toggleMenuDrawer(true)" class="w-8 h-8 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold">☰</button>
+                </div>
+              </div>
+
+              <h2 class="text-lg font-extrabold text-sumi">Koleksi Materi & Aksara</h2>
+              <p class="text-xs text-sumiMuted">Klik huruf di bawah untuk mendengar pelafalan native.</p>
+
+              <!-- Filter Pills -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-3">
+                ${filters.map((f) => {
+                  const active = appState.koleksiFilter === f;
+                  return `
+                    <button onclick="appState.koleksiFilter='${f}'; renderApp();"
+                            class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${active ? 'bg-vermilion text-rice shadow-xs' : 'bg-rice border border-sand text-sumi hover:border-vermilion'}">
+                      ${f}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Interactive Kana & Kanji Sound Grid -->
+              <div class="p-3 rounded-2xl bg-rice border border-sand mb-4 shadow-2xs">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-torii">🔊 Papan Suara Kana & Kanji</span>
+                  <span class="text-[10px] text-sumiMuted">Ketuk karakter</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${INTERACTIVE_KANA_KANJI.map((item) => `
+                    <button onclick="speakJapanese('${item.char}'); ${KANJI_DICTIONARY[item.char] ? `openKanjiPopover('${item.char}')` : `showToast('🔊 ${item.char} (${item.romaji}) — ${item.meaning}')`}"
+                            class="py-2 rounded-xl bg-washi hover:bg-vermilion hover:text-rice border border-sand flex flex-col items-center justify-center transition group">
+                      <span class="text-base font-black font-jp leading-none">${item.char}</span>
+                      <span class="text-[9px] font-bold text-sumiMuted group-hover:text-rice/90 mt-1">${item.romaji.split(' ')[0]}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Filtered Modules Grid -->
+              <div class="grid grid-cols-2 gap-3">
+                ${(filteredModules.length ? filteredModules : MODULES_DATA).map((m) => renderModuleCard(m)).join('')}
+              </div>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 8: MATERI FAVORIT (Prototype Page 2 Left)
+        // -------------------------------------------------------------------
+        case 'favorit':
+          const favModules = MODULES_DATA.filter((m) => m.favorite);
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 screen-enter">
+              <!-- Top Bar -->
+              <div class="flex items-center justify-between mb-4">
+                ${getNihonGoLogoSVG('default')}
+                <div class="flex items-center gap-2">
+                  <button onclick="navigateTo('pencarian')" class="w-8 h-8 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi">🔍</button>
+                  <button onclick="toggleMenuDrawer(true)" class="w-8 h-8 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold">☰</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-extrabold text-sumi">Materi Favorit</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-vermilion/15 text-torii text-xs font-extrabold">${favModules.length} Tersimpan</span>
+              </div>
+
+              ${favModules.length > 0 ? `
+                <div class="grid grid-cols-2 gap-3">
+                  ${favModules.map((m) => renderModuleCard(m)).join('')}
+                </div>
+              ` : `
+                <div class="mt-12 p-6 rounded-3xl bg-rice border border-sand text-center">
+                  <p class="text-3xl mb-2">🏮</p>
+                  <p class="text-sm font-bold text-sumi">Belum ada materi favorit</p>
+                  <p class="text-xs text-sumiMuted mt-1">Ketuk ikon hati pada kartu materi untuk menyimpannya di sini.</p>
+                  <button onclick="navigateTo('koleksi')" class="mt-4 px-5 py-2.5 rounded-full bg-vermilion text-rice text-xs font-bold">Jelajahi Materi</button>
+                </div>
+              `}
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 9: DETAIL MATERI / BACAAN (Wireframe Page 4 Middle + Prototype Page 2 Right)
+        // -------------------------------------------------------------------
+        case 'detail': {
+          const mod = MODULES_DATA.find((m) => m.id === appState.selectedModuleId) || MODULES_DATA[0];
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 flex flex-col justify-between screen-enter">
+              <div>
+                <!-- Top Back & Heart Row -->
+                <div class="flex items-center justify-between mb-3">
+                  <button onclick="navigateTo('beranda')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-extrabold hover:border-vermilion transition">←</button>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sumiMuted">Detail Materi</span>
+                  <button onclick="toggleFavorite('${mod.id}')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sm shadow-2xs">
+                    ${mod.favorite ? '❤️' : '🤍'}
+                  </button>
+                </div>
+
+                <!-- Large Rounded Square Cover Illustration -->
+                <div class="w-full aspect-[1.2/1] rounded-[28px] overflow-hidden border-2 border-vermilion/30 bg-rice shadow-md">
+                  ${getJapaneseArtworkSVG(mod.artwork, true)}
+                </div>
+
+                <!-- Title -->
+                <h2 class="mt-4 text-xl font-extrabold text-sumi leading-snug">${mod.title}</h2>
+
+                <!-- 3-Column Metadata Row (Faithful to Wireframe Page 4 Middle) -->
+                <div class="mt-2.5 py-2.5 px-3 rounded-2xl bg-rice border border-sand grid grid-cols-3 text-center divide-x divide-sand">
+                  <div>
+                    <span class="text-[10px] text-sumiMuted font-semibold block">Kategori</span>
+                    <span class="text-xs font-extrabold text-torii">${mod.category}</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-sumiMuted font-semibold block">Level</span>
+                    <span class="text-xs font-extrabold text-sumi">${mod.level}</span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] text-sumiMuted font-semibold block">Durasi</span>
+                    <span class="text-xs font-extrabold text-sumi">${mod.partsCount} Bagian</span>
+                  </div>
+                </div>
+
+                <!-- Synopsis Paragraph -->
+                <p class="mt-3.5 text-xs leading-relaxed text-sumiMuted font-medium">
+                  ${mod.synopsis}
+                </p>
+              </div>
+
+              <!-- Large Warm Red-Orange Pill CTA Button ("Mulai Belajar") -->
+              <button onclick="navigateTo('belajar', { moduleId: '${mod.id}', pageIndex: 0 })"
+                      class="mt-5 w-full py-4 rounded-full bg-jp-gradient text-rice font-extrabold text-sm tracking-wide shadow-lg hover:opacity-95 active:scale-[0.99] transition">
+                Mulai Belajar
+              </button>
+            </div>
+          `;
+          break;
+        }
+
+        // -------------------------------------------------------------------
+        // SCREEN 10: HALAMAN BELAJAR / MEMBACA INTERAKTIF (Wireframe Page 4 Right — 2-Card Split)
+        // -------------------------------------------------------------------
+        case 'belajar': {
+          const mod = MODULES_DATA.find((m) => m.id === appState.selectedModuleId) || MODULES_DATA[0];
+          const total = mod.pages.length;
+          const idx = Math.min(Math.max(appState.lessonPageIndex, 0), total - 1);
+          const page = mod.pages[idx];
+
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-4 pt-3 pb-4 flex flex-col gap-3 screen-enter">
+              <!-- TOP LARGE ROUNDED CARD: Illustration, Back Button, Furigana & Audio Controls -->
+              <div class="relative rounded-[28px] bg-rice border-2 border-sand shadow-sm p-3.5 flex flex-col justify-between min-h-[245px]">
+                <!-- Top Overlay Controls -->
+                <div class="flex items-center justify-between z-10">
+                  <button onclick="navigateTo('detail', { moduleId: '${mod.id}' })"
+                          class="w-9 h-9 rounded-full bg-washi border border-sand flex items-center justify-center text-sumi font-extrabold hover:border-vermilion transition" aria-label="Kembali">
+                    ←
+                  </button>
+
+                  <div class="flex items-center gap-1.5">
+                    <!-- Furigana Toggle -->
+                    <button onclick="appState.showFurigana = !appState.showFurigana; renderApp();"
+                            class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border transition ${appState.showFurigana ? 'bg-vermilion text-rice border-vermilion' : 'bg-washi text-sumi border-sand'}">
+                      Furigana: ${appState.showFurigana ? 'ON' : 'OFF'}
+                    </button>
+                    <!-- Audio Speed Toggle (1.0x / 0.7x) -->
+                    <button onclick="appState.speechRate = appState.speechRate === 1.0 ? 0.7 : 1.0; showToast('Kecepatan suara: ' + appState.speechRate + 'x'); renderApp();"
+                            class="px-2.5 py-1.5 rounded-full bg-washi border border-sand text-[11px] font-extrabold text-sumi hover:border-vermilion transition">
+                      🐢 ${appState.speechRate}x
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Center Visual Scene -->
+                <div class="w-40 h-28 mx-auto my-1 rounded-2xl overflow-hidden">
+                  ${getJapaneseArtworkSVG(mod.artwork)}
+                </div>
+
+                <!-- Audio Play Bar -->
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span class="text-[11px] font-bold text-sumiMuted truncate">${mod.shortTitle}</span>
+                  <button onclick="speakJapanese('${page.speechText.replace(/'/g, "\\'")}', ${appState.speechRate})"
+                          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-jp-gradient text-rice text-xs font-extrabold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0">
+                    <span>🔊 Dengarkan</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- BOTTOM LARGE ROUNDED CARD: Interactive Japanese Text + Clickable Kanji + Pagination -->
+              <div class="flex-1 rounded-[28px] bg-rice border-2 border-sand shadow-sm p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-vermilion/10 text-torii text-[10px] font-extrabold">
+                      💡 Klik Kanji bergaris putus untuk arti
+                    </span>
+                    <span class="text-[10px] font-bold text-sumiMuted">${mod.level}</span>
+                  </div>
+
+                  <!-- Japanese Passage with Furigana & Clickable Kanji -->
+                  <div class="mt-2 p-3.5 rounded-2xl bg-washi/90 border border-sand text-lg sm:text-[19px] font-bold font-jp leading-[2.15] text-sumi ${appState.showFurigana ? '' : 'hide-furigana'}">
+                    ${page.jpHtml}
+                  </div>
+
+                  <!-- Indonesian Translation -->
+                  <div class="mt-3">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-sumiMuted">Arti Bahasa Indonesia</span>
+                    <p class="text-xs font-bold text-sumi mt-0.5 leading-relaxed">${page.translation}</p>
+                  </div>
+
+                  <!-- Grammar / Cultural Note -->
+                  <div class="mt-2.5 p-2.5 rounded-xl bg-sand/40 border border-sand text-[11px] text-sumiMuted leading-relaxed">
+                    <strong class="text-torii">Catatan:</strong> ${page.note}
+                  </div>
+                </div>
+
+                <!-- Bottom Pagination Footer: Sebelumnya | 1/5 | Selanjutnya (Faithful to Wireframe Page 4 Right) -->
+                <div class="pt-3 mt-3 border-t border-sand flex items-center justify-between text-xs font-extrabold">
+                  <button onclick="if(${idx} > 0) { appState.lessonPageIndex = ${idx - 1}; renderApp(); } else { navigateTo('detail', { moduleId: '${mod.id}' }); }"
+                          class="px-3 py-1.5 rounded-full ${idx > 0 ? 'text-torii hover:bg-torii/10' : 'text-sumiMuted/50'} transition">
+                    Sebelumnya
+                  </button>
+
+                  <span class="px-3 py-1 rounded-full bg-washi border border-sand text-sumi">
+                    ${idx + 1}/${total}
+                  </span>
+
+                  <button onclick="if(${idx} < ${total - 1}) { appState.lessonPageIndex = ${idx + 1}; renderApp(); } else { if(!appState.completedIds.includes('${mod.id}')) appState.completedIds.push('${mod.id}'); navigateTo('selesai', { moduleId: '${mod.id}' }); }"
+                          class="px-3.5 py-1.5 rounded-full bg-vermilion text-rice shadow-xs hover:bg-torii transition">
+                    ${idx === total - 1 ? 'Selesai ✓' : 'Selanjutnya'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // -------------------------------------------------------------------
+        // SCREEN 11: PENCARIAN (Wireframe Page 5 Left)
+        // -------------------------------------------------------------------
+        case 'pencarian': {
+          const q = appState.searchQuery.trim().toLowerCase();
+          const results = MODULES_DATA.filter((m) =>
+            !q ||
+            m.title.toLowerCase().includes(q) ||
+            m.category.toLowerCase().includes(q) ||
+            m.level.toLowerCase().includes(q) ||
+            m.synopsis.toLowerCase().includes(q)
+          );
+
+          const matchingKanjis = Object.values(KANJI_DICTIONARY).filter((k) =>
+            q && (k.kanji.includes(q) || k.meaning.toLowerCase().includes(q) || k.furigana.toLowerCase().includes(q))
+          );
+
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 screen-enter">
+              <!-- Top Search Input Row (Faithful to Wireframe Page 5 Left) -->
+              <div class="flex items-center gap-2.5 mb-4">
+                <button onclick="navigateTo('beranda')" class="w-9 h-9 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-extrabold shrink-0 hover:border-vermilion transition">←</button>
+                <div class="flex-1 relative">
+                  <input id="search-input-box" type="text" value="${appState.searchQuery}"
+                         oninput="appState.searchQuery = this.value; renderApp(); setTimeout(() => { const el = document.getElementById('search-input-box'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 0);"
+                         placeholder="Cari materi, kanji, atau kotoba..."
+                         class="w-full pl-4 pr-9 py-2.5 rounded-full bg-rice border-2 border-sumi/20 focus:border-vermilion outline-none text-xs font-semibold text-sumi" />
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs">🔍</span>
+                </div>
+              </div>
+
+              <!-- Quick Search Chips -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mb-4">
+                ${['Hiragana', 'Fushimi', 'Kanji', 'Bunpou', 'N5', 'N3', 'Gunung'].map((chip) => `
+                  <button onclick="appState.searchQuery='${chip}'; renderApp();"
+                          class="px-2.5 py-1 rounded-full bg-rice border border-sand text-[11px] font-bold text-sumiMuted hover:border-vermilion hover:text-torii shrink-0">
+                    ${chip}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${matchingKanjis.length > 0 ? `
+                <div class="mb-4">
+                  <h4 class="text-xs font-extrabold uppercase tracking-wider text-torii mb-2">Kamus Kanji Ditemukan</h4>
+                  <div class="space-y-2">
+                    ${matchingKanjis.map((k) => `
+                      <div onclick="openKanjiPopover('${k.kanji}')" class="p-2.5 rounded-2xl bg-rice border border-vermilion/40 flex items-center justify-between cursor-pointer hover:bg-vermilion/5">
+                        <div class="flex items-center gap-3">
+                          <span class="w-10 h-10 rounded-xl bg-vermilion text-rice font-jp font-black text-xl flex items-center justify-center">${k.kanji}</span>
+                          <div>
+                            <p class="text-xs font-extrabold text-sumi">${k.meaning}</p>
+                            <p class="text-[11px] text-sumiMuted">${k.furigana} • ${k.level}</p>
+                          </div>
+                        </div>
+                        <span class="text-vermilion font-bold text-xs">Lihat →</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <h3 class="text-sm font-extrabold text-sumi mb-3">Hasil Pencarian (${results.length})</h3>
+
+              <!-- Search Result List Rows (Square Thumbnail + Title + Category/Level + Play Arrow ▷) -->
+              <div class="space-y-2.5">
+                ${results.map((m) => `
+                  <div onclick="navigateTo('detail', { moduleId: '${m.id}' })"
+                       class="p-2.5 rounded-2xl bg-rice border border-sand hover:border-vermilion flex items-center justify-between gap-3 cursor-pointer shadow-2xs transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <div class="w-14 h-14 rounded-xl overflow-hidden border border-sand shrink-0">
+                        ${getJapaneseArtworkSVG(m.artwork)}
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="text-xs font-extrabold text-sumi truncate">${m.title}</h4>
+                        <p class="text-[11px] font-semibold text-sumiMuted mt-0.5">${m.category} &nbsp;|&nbsp; ${m.level}</p>
+                      </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-washi border border-sand text-torii flex items-center justify-center text-xs font-bold shrink-0">▷</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+        }
+
+        // -------------------------------------------------------------------
+        // SCREEN 12: HALAMAN SELESAI BELAJAR (Wireframe Page 5 Right)
+        // -------------------------------------------------------------------
+        case 'selesai': {
+          const mod = MODULES_DATA.find((m) => m.id === appState.selectedModuleId) || MODULES_DATA[0];
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-6 pt-4 pb-6 flex flex-col items-center justify-between text-center screen-enter">
+              <div class="w-full flex justify-start">
+                ${getNihonGoLogoSVG('default')}
+              </div>
+
+              <div class="my-auto flex flex-col items-center">
+                <span class="text-sm font-black font-jp text-vermilion tracking-widest">おめでとう！</span>
+                <h2 class="text-3xl font-extrabold text-sumi tracking-tight mt-0.5">HORE!</h2>
+                <p class="mt-1.5 text-xs text-sumiMuted max-w-[260px] leading-relaxed">
+                  Kamu sudah menyelesaikan materi<br/>
+                  <strong class="text-sumi text-sm">${mod.title}</strong>
+                </p>
+
+                <!-- Square Japanese Celebratory Illustration (Daruma & Sakura) -->
+                <div class="w-40 h-36 my-5 rounded-[28px] overflow-hidden border-2 border-vermilion/30 shadow-md">
+                  ${getJapaneseArtworkSVG('daruma-win')}
+                </div>
+
+                <!-- Action Pill Buttons (Faithful to Wireframe Page 5 Right) -->
+                <div class="w-full max-w-[270px] space-y-2.5">
+                  <button onclick="navigateTo('koleksi')"
+                          class="w-full py-3.5 rounded-full bg-jp-gradient text-rice font-extrabold text-xs tracking-wide shadow-md hover:opacity-95 transition">
+                    Kembali Ke Daftar Materi
+                  </button>
+                  <button onclick="showToast('📋 Tautan progres belajar disalin!')"
+                          class="w-full py-3.5 rounded-full bg-sumi text-rice font-extrabold text-xs tracking-wide hover:bg-sumi/90 transition">
+                    Bagikan Progres
+                  </button>
+
+                  <!-- Two Side-by-Side Bottom Pill Buttons: Favorit & Koleksi -->
+                  <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="navigateTo('favorit')"
+                            class="py-3 rounded-full bg-rice border-2 border-vermilion text-torii font-extrabold text-xs flex items-center justify-center gap-1.5 hover:bg-vermilion/5 transition">
+                      <span>❤️</span> <span>Favorit</span>
+                    </button>
+                    <button onclick="navigateTo('koleksi')"
+                            class="py-3 rounded-full bg-rice border-2 border-sumi/25 text-sumi font-extrabold text-xs flex items-center justify-center gap-1.5 hover:border-vermilion transition">
+                      <span>📚</span> <span>Koleksi</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="h-2"></div>
+            </div>
+          `;
+          break;
+        }
+
+        // -------------------------------------------------------------------
+        // SCREEN 13: TENTANG KAMI (Wireframe Page 5 Middle)
+        // -------------------------------------------------------------------
+        case 'tentang':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 flex flex-col justify-between screen-enter">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  ${getNihonGoLogoSVG('default')}
+                  <button onclick="navigateTo('beranda')" class="w-8 h-8 rounded-full bg-rice border border-sand flex items-center justify-center text-sumi font-bold text-xs">✕</button>
+                </div>
+
+                <!-- Wide Hero Banner Illustration -->
+                <div class="w-full h-36 rounded-[24px] bg-jp-pattern-vermilion p-4 flex items-center justify-between overflow-hidden shadow-md">
+                  <div class="relative z-10 text-rice max-w-[56%]">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-rice/20 px-2 py-0.5 rounded-full">Dari Nol ke Mahir</span>
+                    <h3 class="text-base font-extrabold mt-1.5 leading-snug">Belajar Tenang Tanpa Tekanan</h3>
+                  </div>
+                  <div class="relative z-10 w-32 h-28">
+                    ${getJapaneseArtworkSVG('fuji-hero')}
+                  </div>
+                </div>
+
+                <!-- Title & Description -->
+                <h2 class="mt-4 text-lg font-extrabold text-sumi">Tentang NihonGo!</h2>
+                <p class="mt-1.5 text-xs text-sumiMuted leading-relaxed">
+                  <strong>NihonGo!</strong> adalah platform belajar bahasa Jepang interaktif yang menemani langkahmu dari pengenalan huruf Hiragana & Katakana hingga penguasaan Kanji JLPT N5–N1 secara terstruktur, tanpa tekanan sistem nyawa maupun papan peringkat.
+                </p>
+
+                <!-- 3 Feature Cards in a Row (Faithful to Wireframe Page 5 Middle) -->
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                  <div class="p-2.5 rounded-2xl bg-rice border border-sand text-center flex flex-col items-center">
+                    <div class="w-11 h-11 rounded-xl bg-vermilion/10 text-torii flex items-center justify-center text-lg font-black mb-2">あ漢</div>
+                    <h4 class="text-[11px] font-extrabold text-sumi leading-tight">Kurikulum N5–N1</h4>
+                    <p class="text-[9px] text-sumiMuted mt-1 leading-snug">Materi bertahap dari dasar hingga ahli</p>
+                  </div>
+
+                  <div class="p-2.5 rounded-2xl bg-rice border border-sand text-center flex flex-col items-center">
+                    <div class="w-11 h-11 rounded-xl bg-persimmon/15 text-vermilion flex items-center justify-center text-lg mb-2">🔊</div>
+                    <h4 class="text-[11px] font-extrabold text-sumi leading-tight">Klik Kanji & Audio</h4>
+                    <p class="text-[9px] text-sumiMuted mt-1 leading-snug">Ketuk huruf untuk arti & suara native</p>
+                  </div>
+
+                  <div class="p-2.5 rounded-2xl bg-rice border border-sand text-center flex flex-col items-center">
+                    <div class="w-11 h-11 rounded-xl bg-torii/10 text-torii flex items-center justify-center text-lg mb-2">🍵</div>
+                    <h4 class="text-[11px] font-extrabold text-sumi leading-tight">Tanpa Tekanan</h4>
+                    <p class="text-[9px] text-sumiMuted mt-1 leading-snug">Fokus paham tanpa nyawa & ranking</p>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="navigateTo('beranda')" class="mt-5 w-full py-3.5 rounded-full bg-jp-gradient text-rice font-extrabold text-xs shadow-md">
+                Mulai Belajar di Beranda
+              </button>
+            </div>
+          `;
+          break;
+
+        // -------------------------------------------------------------------
+        // SCREEN 14: PROFIL / AKUN (Wireframe Page 4 Left + Prototype Page 3 Left)
+        // -------------------------------------------------------------------
+        case 'akun':
+          viewport.innerHTML = `
+            <div class="flex-1 bg-jp-pattern-cream px-5 pt-3 pb-6 flex flex-col justify-between screen-enter">
+              <div>
+                <!-- Top Logo -->
+                <div class="flex items-center justify-between mb-5">
+                  ${getNihonGoLogoSVG('default')}
+                  <button onclick="navigateTo('tentang')" class="text-xs font-bold text-torii hover:underline">Tentang Kami</button>
+                </div>
+
+                <!-- Circular Japanese Avatar + Name + Email (Faithful to Wireframe Page 4 Left) -->
+                <div class="flex items-center gap-4">
+                  <div class="w-20 h-20 rounded-full bg-jp-gradient p-1 shadow-md shrink-0">
+                    <div class="w-full h-full rounded-full bg-rice flex items-center justify-center overflow-hidden">
+                      ${getJapaneseArtworkSVG('daruma-win')}
+                    </div>
+                  </div>
+                  <div>
+                    <h2 class="text-lg font-extrabold text-sumi leading-tight">${appState.user.name}</h2>
+                    <p class="text-xs text-sumiMuted font-medium mt-0.5">${appState.user.email}</p>
+                    <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-vermilion/15 text-torii text-[10px] font-extrabold">
+                      Target: JLPT N5 → N1
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Horizontal Divider -->
+                <hr class="my-5 border-t-2 border-sumi/15 rounded-full" />
+
+                <!-- 3 Clean List Items with Icons, Subtitles, and ▷ Arrows -->
+                <div class="space-y-3">
+                  <button onclick="navigateTo('koleksi')" class="w-full p-3.5 rounded-2xl bg-rice border border-sand hover:border-vermilion flex items-center justify-between transition text-left">
+                    <div class="flex items-center gap-3.5">
+                      <span class="w-10 h-10 rounded-xl bg-washi border border-sand flex items-center justify-center text-base">📚</span>
+                      <div>
+                        <h4 class="text-sm font-extrabold text-sumi">Koleksi Saya</h4>
+                        <p class="text-[11px] text-sumiMuted font-medium">${appState.completedIds.length} Selesai • Sedang Dipelajari</p>
+                      </div>
+                    </div>
+                    <span class="text-torii font-bold text-sm">▷</span>
+                  </button>
+
+                  <button onclick="navigateTo('detail', { moduleId: '${appState.historyIds[0] || 'tadoku-fushimi'}' })" class="w-full p-3.5 rounded-2xl bg-rice border border-sand hover:border-vermilion flex items-center justify-between transition text-left">
+                    <div class="flex items-center gap-3.5">
+                      <span class="w-10 h-10 rounded-xl bg-washi border border-sand flex items-center justify-center text-base">🕒</span>
+                      <div>
+                        <h4 class="text-sm font-extrabold text-sumi">Riwayat Belajar</h4>
+                        <p class="text-[11px] text-sumiMuted font-medium">Terakhir Dibuka (${appState.historyIds.length} Modul)</p>
+                      </div>
+                    </div>
+                    <span class="text-torii font-bold text-sm">▷</span>
+                  </button>
+
+                  <button onclick="navigateTo('favorit')" class="w-full p-3.5 rounded-2xl bg-rice border border-sand hover:border-vermilion flex items-center justify-between transition text-left">
+                    <div class="flex items-center gap-3.5">
+                      <span class="w-10 h-10 rounded-xl bg-washi border border-sand flex items-center justify-center text-base">❤️</span>
+                      <div>
+                        <h4 class="text-sm font-extrabold text-sumi">Favorit Saya</h4>
+                        <p class="text-[11px] text-sumiMuted font-medium">${MODULES_DATA.filter(m => m.favorite).length} Materi Tersimpan</p>
+                      </div>
+                    </div>
+                    <span class="text-torii font-bold text-sm">▷</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Switch Account / Splash Button -->
+              <button onclick="navigateTo('auth-choice')" class="mt-6 w-full py-3 rounded-full bg-rice border border-torii/40 text-torii text-xs font-extrabold hover:bg-torii hover:text-rice transition">
+                Keluar / Kembali ke Layar Masuk
+              </button>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    // =========================================================================
+    // 8. FORM HANDLERS & TOP SCREEN PILL BAR INITIALIZATION
+    // =========================================================================
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const emailVal = document.getElementById('login-email').value.trim();
+      if (emailVal) {
+        appState.user.email = emailVal;
+        if (!appState.user.name) appState.user.name = emailVal.split('@')[0];
+      }
+      showToast(`ようこそ！Selamat datang kembali, ${appState.user.name}`);
+      navigateTo('beranda');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('reg-name').value.trim();
+      const emailVal = document.getElementById('reg-email').value.trim();
+      if (nameVal) appState.user.name = nameVal;
+      if (emailVal) appState.user.email = emailVal;
+      showToast(`🎉 Akun ${appState.user.name} berhasil dibuat!`);
+      navigateTo('beranda');
+    }
+
+    function updateTopPills(activeId) {
+      const container = document.getElementById('screen-pills-container');
+      if (!container) return;
+      container.innerHTML = SCREEN_LIST.map((s) => {
+        const isActive = s.id === activeId;
+        return `
+          <button onclick="navigateTo('${s.id}')"
+                  class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${isActive ? 'bg-vermilion text-rice shadow-xs' : 'bg-washi text-sumiMuted hover:text-sumi border border-sand'}">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Initialize Logos & First Render on Window Load
+    window.onload = function () {
+      document.getElementById('top-brand-logo').innerHTML = getNihonGoLogoSVG('default');
+      document.getElementById('drawer-logo').innerHTML = getNihonGoLogoSVG('default');
+      document.getElementById('kit-logo-light').innerHTML = getNihonGoLogoSVG('default');
+      document.getElementById('kit-logo-dark').innerHTML = getNihonGoLogoSVG('light-on-dark');
+      document.getElementById('kit-logo-badge').innerHTML = getNihonGoLogoSVG('badge');
+
+      // Preload Japanese voices if browser supports speechSynthesis
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      renderApp();
+    };
+  </script>
+</body>
+</html>

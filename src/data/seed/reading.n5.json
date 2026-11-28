@@ -1,0 +1,193 @@
+[
+  {
+    "judul": "Petualangan di Kuil Fushimi — Bagian 1",
+    "level_code": "N5",
+    "module_slug": "tadoku-fushimi",
+    "urutan": 1,
+    "isi": [
+      { "teks": "日", "baca": "に", "ref_type": "kanji", "ref_id": "日" },
+      { "teks": "本", "baca": "ほん", "ref_type": "kanji", "ref_id": "本" },
+      { "teks": "の" },
+      { "teks": "京都", "baca": "きょうと" },
+      { "teks": "に" },
+      { "teks": "有名", "baca": "ゆうめい" },
+      { "teks": "な" },
+      { "teks": "神", "baca": "じん", "ref_type": "kanji", "ref_id": "神" },
+      { "teks": "社", "baca": "じゃ", "ref_type": "kanji", "ref_id": "社" },
+      { "teks": "があります。" }
+    ],
+    "terjemahan": "Di Kyoto, Jepang, terdapat sebuah kuil Shinto yang terkenal.",
+    "catatan": "Pola [Tempat] に [Benda] があります digunakan untuk menyatakan keberadaan benda mati/bangunan.",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Petualangan di Kuil Fushimi — Bagian 2",
+    "level_code": "N5",
+    "module_slug": "tadoku-fushimi",
+    "urutan": 2,
+    "isi": [
+      { "teks": "赤", "baca": "あか" },
+      { "teks": "い" },
+      { "teks": "鳥", "baca": "とり", "ref_type": "kanji", "ref_id": "鳥" },
+      { "teks": "居", "baca": "い" },
+      { "teks": "が" },
+      { "teks": "山", "baca": "やま", "ref_type": "kanji", "ref_id": "山" },
+      { "teks": "の" },
+      { "teks": "上", "baca": "うえ" },
+      { "teks": "まで" },
+      { "teks": "続", "baca": "つづ" },
+      { "teks": "いています。" }
+    ],
+    "terjemahan": "Gerbang Torii berwarna merah berderet hingga ke atas gunung.",
+    "catatan": "Partikel まで berarti 'sampai / hingga'.",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Petualangan di Kuil Fushimi — Bagian 3",
+    "level_code": "N5",
+    "module_slug": "tadoku-fushimi",
+    "urutan": 3,
+    "isi": [
+      { "teks": "朝", "baca": "あさ" },
+      { "teks": "早", "baca": "はや" },
+      { "teks": "く" },
+      { "teks": "行", "baca": "い", "ref_type": "kanji", "ref_id": "行" },
+      { "teks": "くと、とても" },
+      { "teks": "静", "baca": "しず" },
+      { "teks": "かで" },
+      { "teks": "気持", "baca": "きも" },
+      { "teks": "ちがいいです。" }
+    ],
+    "terjemahan": "Jika pergi pagi-pagi sekali, suasananya sangat tenang dan nyaman.",
+    "catatan": "Bentuk kamus kata kerja + と menyatakan konsekuensi alami ('kalau melakukan A, maka B').",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Petualangan di Kuil Fushimi — Bagian 4",
+    "level_code": "N5",
+    "module_slug": "tadoku-fushimi",
+    "urutan": 4,
+    "isi": [
+      { "teks": "水", "baca": "みず", "ref_type": "kanji", "ref_id": "水" },
+      { "teks": "で" },
+      { "teks": "手", "baca": "て", "ref_type": "kanji", "ref_id": "手" },
+      { "teks": "を" },
+      { "teks": "洗", "baca": "あら" },
+      { "teks": "ってから、" },
+      { "teks": "神", "baca": "かみ", "ref_type": "kanji", "ref_id": "神" },
+      { "teks": "さまにお" },
+      { "teks": "祈", "baca": "いの" },
+      { "teks": "りします。" }
+    ],
+    "terjemahan": "Setelah mencuci tangan dengan air, kita berdoa kepada Dewa.",
+    "catatan": "Kata kerja bentuk-て + から berarti 'setelah melakukan...'",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Petualangan di Kuil Fushimi — Bagian 5",
+    "level_code": "N5",
+    "module_slug": "tadoku-fushimi",
+    "urutan": 5,
+    "isi": [
+      { "teks": "きれいな" },
+      { "teks": "花", "baca": "はな", "ref_type": "kanji", "ref_id": "花" },
+      { "teks": "と" },
+      { "teks": "風", "baca": "かぜ", "ref_type": "kanji", "ref_id": "風" },
+      { "teks": "を" },
+      { "teks": "見", "baca": "み", "ref_type": "kanji", "ref_id": "見" },
+      { "teks": "て、" },
+      { "teks": "楽", "baca": "たの" },
+      { "teks": "しい" },
+      { "teks": "一", "baca": "いち", "ref_type": "kanji", "ref_id": "一" },
+      { "teks": "日", "baca": "にち", "ref_type": "kanji", "ref_id": "日" },
+      { "teks": "でした。" }
+    ],
+    "terjemahan": "Melihat bunga indah dan angin sepoi-sepoi, sungguh hari yang menyenangkan.",
+    "catatan": "Selesai membaca Tadoku Kuil Fushimi!",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Pagi Hari di Kampus Tokyo",
+    "level_code": "N5",
+    "module_slug": "kotoba-n5-inti",
+    "urutan": 1,
+    "isi": [
+      { "teks": "毎朝", "baca": "まいあさ" },
+      { "teks": "七", "baca": "しち", "ref_type": "kanji", "ref_id": "七" },
+      { "teks": "時", "baca": "じ", "ref_type": "kanji", "ref_id": "時" },
+      { "teks": "に起きます。" },
+      { "teks": "パンと" },
+      { "teks": "水", "baca": "みず", "ref_type": "kanji", "ref_id": "水" },
+      { "teks": "を" },
+      { "teks": "飲", "baca": "の", "ref_type": "kanji", "ref_id": "飲" },
+      { "teks": "んでから、" },
+      { "teks": "学", "baca": "がく", "ref_type": "kanji", "ref_id": "学" },
+      { "teks": "校", "baca": "こう", "ref_type": "kanji", "ref_id": "校" },
+      { "teks": "へ" },
+      { "teks": "行", "baca": "い", "ref_type": "kanji", "ref_id": "行" },
+      { "teks": "きます。" }
+    ],
+    "terjemahan": "Setiap pagi saya bangun pukul tujuh. Setelah makan roti dan minum air, saya pergi ke sekolah.",
+    "catatan": "Bacaan pendek N5 melatih urutan waktu dengan ～てから.",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Belanja Buah di Toko Dekat Stasiun",
+    "level_code": "N5",
+    "module_slug": "kotoba-n5-inti",
+    "urutan": 2,
+    "isi": [
+      { "teks": "駅の近くに小さなお店があります。" },
+      { "teks": "今日", "baca": "きょう" },
+      { "teks": "は" },
+      { "teks": "りんごを" },
+      { "teks": "三", "baca": "みっ", "ref_type": "kanji", "ref_id": "三" },
+      { "teks": "つ買いました。とてもおいしかったです。" }
+    ],
+    "terjemahan": "Di dekat stasiun ada toko kecil. Hari ini saya membeli tiga buah apel. Rasanya sangat enak.",
+    "catatan": "Kata bantu bilangan umum ～つ (ひとつ, ふたつ, みっつ...) sering dipakai untuk buah dan benda bulat.",
+    "verified": true,
+    "placeholder": false
+  },
+  {
+    "judul": "Nuansa Musim Semi di Jepang (Contoh N3)",
+    "level_code": "N3",
+    "module_slug": "sakura-n3",
+    "urutan": 1,
+    "isi": [
+      { "teks": "桜", "baca": "さくら", "ref_type": "kanji", "ref_id": "桜" },
+      { "teks": "の" },
+      { "teks": "花", "baca": "はな", "ref_type": "kanji", "ref_id": "花" },
+      { "teks": "びらが" },
+      { "teks": "風", "baca": "かぜ", "ref_type": "kanji", "ref_id": "風" },
+      { "teks": "に舞っています。" },
+      { "teks": "夢", "baca": "ゆめ", "ref_type": "kanji", "ref_id": "夢" },
+      { "teks": "のように美しい景色です。" }
+    ],
+    "terjemahan": "Kelopak bunga sakura menari-nari tertiup angin. Pemandangan yang indah bagaikan mimpi.",
+    "catatan": "Contoh bacaan N3 dari prototipe.",
+    "verified": true,
+    "placeholder": true
+  },
+  {
+    "judul": "Konsistensi dalam Belajar Bahasa (Contoh N1)",
+    "level_code": "N1",
+    "module_slug": "expert-n1",
+    "urutan": 1,
+    "isi": [
+      { "teks": "語", "baca": "ご", "ref_type": "kanji", "ref_id": "語" },
+      { "teks": "学", "baca": "がく", "ref_type": "kanji", "ref_id": "学" },
+      { "teks": "の習得には、継続こそが不可欠である。" }
+    ],
+    "terjemahan": "Dalam penguasaan bahasa, konsistensi adalah hal yang mutlak diperlukan.",
+    "catatan": "Contoh bacaan N1 dari prototipe.",
+    "verified": true,
+    "placeholder": true
+  }
+]

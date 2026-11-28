@@ -1,0 +1,70 @@
+:root {
+  /* Light Mode — Washi Daylight (Extracted from Prototype) */
+  --washi-cream: #FAF3E8;
+  --rice-paper: #FFFDF9;
+  --soft-sand: #F1E2CC;
+  --washi-stage: #EFE5D6;
+  --torii-red: #C83E2B;
+  --vermilion-orange: #E0532C;
+  --persimmon-orange: #F27427;
+  --sumi-ink: #2A1D18;
+  --sumi-muted: #6E564C;
+  --hanko-gold: #FFE0B2;
+
+  /* Dynamic User Typography Scale */
+  --jp-scale: 1;
+
+  /* Safe Area Insets */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Dark Mode — Sumi Night (Harmonized with Washi & Vermilion palette, WCAG AA contrast) */
+[data-theme="dark"] {
+  --washi-cream: #1B1310;
+  --rice-paper: #251A16;
+  --soft-sand: #3D2C24;
+  --washi-stage: #140E0C;
+  --torii-red: #E55A44;
+  --vermilion-orange: #EE6B45;
+  --persimmon-orange: #F58B44;
+  --sumi-ink: #FAF3E8;
+  --sumi-muted: #CBB7AA;
+  --hanko-gold: #FFD49E;
+}
+
+/* Warm Red-to-Orange Japanese Gradients */
+.bg-jp-gradient {
+  background: linear-gradient(145deg, #C83E2B 0%, #E0532C 52%, #F27427 100%);
+}
+
+.bg-jp-gradient-soft {
+  background: linear-gradient(135deg, var(--rice-paper) 0%, var(--washi-cream) 60%, var(--soft-sand) 100%);
+}
+
+/* Seamless SVG Japanese Script & Ornament Texture (Washi Cream / Sumi Dark) */
+.bg-jp-pattern-cream {
+  background-color: var(--washi-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23C83E2B' stroke-opacity='0.08' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24h36M26 32h28M31 24v26M49 24v26M40 24v8'/%3E%3Cpath d='M138 52l18-26 18 26zM150 35l6 4 6-4'/%3E%3Cpath d='M86 98a14 14 0 0 1 28 0M91 98a9 9 0 0 1 18 0M96 98a4 4 0 0 1 8 0'/%3E%3Ccircle cx='185' cy='96' r='3'/%3E%3Cpath d='M185 84c3 4 3 8 0 9-3-1-3-5 0-9zm11 8c-4 3-8 3-9 0 1-3 5-3 9 0zm-4 13c-3-4-2-8 1-9 2 2 2 6-1 9zm-14 0c-3-3-3-7-1-9 3 1 4 5 1 9zm-4-13c4-3 8-3 9 0-1 3-5 3-9 0z'/%3E%3Crect x='28' y='138' width='20' height='26' rx='9'/%3E%3Cpath d='M33 135h10M33 167h10M28 147h20M28 155h20'/%3E%3Cpath d='M132 162l14-12 16 6-12 10zm14-12l-4-14 10 10m10 10l10-12'/%3E%3Ccircle cx='105' cy='188' r='13'/%3E%3Cpath d='M98 184h14M101 188h2M107 188h2'/%3E%3C/g%3E%3Cg fill='%23C83E2B' fill-opacity='0.075' font-family='sans-serif' font-weight='700' font-size='15'%3E%3Ctext x='92' y='34'%3E%E3%81%82%3C/text%3E%3Ctext x='192' y='40'%3E%E6%97%A5%3C/text%3E%3Ctext x='24' y='96'%3E%E3%82%AB%3C/text%3E%3Ctext x='142' y='112'%3E%E6%9C%AC%3C/text%3E%3Ctext x='78' y='145'%3E%E3%81%AE%3C/text%3E%3Ctext x='184' y='162'%3E%E8%AA%9E%3C/text%3E%3Ctext x='32' y='202'%3E%E5%AD%A6%3C/text%3E%3Ctext x='152' y='204'%3E%E8%8A%B1%3C/text%3E%3Ctext x='62' y='64'%3E%E3%81%86%3C/text%3E%3Ctext x='120' y='72'%3E%E3%82%B5%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .bg-jp-pattern-cream {
+  background-color: var(--washi-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23F27427' stroke-opacity='0.07' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24h36M26 32h28M31 24v26M49 24v26M40 24v8'/%3E%3Cpath d='M138 52l18-26 18 26zM150 35l6 4 6-4'/%3E%3Cpath d='M86 98a14 14 0 0 1 28 0M91 98a9 9 0 0 1 18 0M96 98a4 4 0 0 1 8 0'/%3E%3Ccircle cx='185' cy='96' r='3'/%3E%3Cpath d='M185 84c3 4 3 8 0 9-3-1-3-5 0-9zm11 8c-4 3-8 3-9 0 1-3 5-3 9 0zm-4 13c-3-4-2-8 1-9 2 2 2 6-1 9zm-14 0c-3-3-3-7-1-9 3 1 4 5 1 9zm-4-13c4-3 8-3 9 0-1 3-5 3-9 0z'/%3E%3Crect x='28' y='138' width='20' height='26' rx='9'/%3E%3Cpath d='M33 135h10M33 167h10M28 147h20M28 155h20'/%3E%3Cpath d='M132 162l14-12 16 6-12 10zm14-12l-4-14 10 10m10 10l10-12'/%3E%3Ccircle cx='105' cy='188' r='13'/%3E%3Cpath d='M98 184h14M101 188h2M107 188h2'/%3E%3C/g%3E%3Cg fill='%23F27427' fill-opacity='0.065' font-family='sans-serif' font-weight='700' font-size='15'%3E%3Ctext x='92' y='34'%3E%E3%81%82%3C/text%3E%3Ctext x='192' y='40'%3E%E6%97%A5%3C/text%3E%3Ctext x='24' y='96'%3E%E3%82%AB%3C/text%3E%3Ctext x='142' y='112'%3E%E6%9C%AC%3C/text%3E%3Ctext x='78' y='145'%3E%E3%81%AE%3C/text%3E%3Ctext x='184' y='162'%3E%E8%AA%9E%3C/text%3E%3Ctext x='32' y='202'%3E%E5%AD%A6%3C/text%3E%3Ctext x='152' y='204'%3E%E8%8A%B1%3C/text%3E%3Ctext x='62' y='64'%3E%E3%81%86%3C/text%3E%3Ctext x='120' y='72'%3E%E3%82%B5%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Seamless SVG Japanese Script & Ornament Texture (Vermilion-Orange Surface Version) */
+.bg-jp-pattern-vermilion {
+  background: linear-gradient(150deg, #C83E2B 0%, #DF512B 54%, #F27427 100%);
+  position: relative;
+}
+
+.bg-jp-pattern-vermilion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23FFFDF9' stroke-opacity='0.14' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 24h36M26 32h28M31 24v26M49 24v26M40 24v8'/%3E%3Cpath d='M138 52l18-26 18 26zM150 35l6 4 6-4'/%3E%3Cpath d='M86 98a14 14 0 0 1 28 0M91 98a9 9 0 0 1 18 0M96 98a4 4 0 0 1 8 0'/%3E%3Ccircle cx='185' cy='96' r='3'/%3E%3Cpath d='M185 84c3 4 3 8 0 9-3-1-3-5 0-9zm11 8c-4 3-8 3-9 0 1-3 5-3 9 0zm-4 13c-3-4-2-8 1-9 2 2 2 6-1 9zm-14 0c-3-3-3-7-1-9 3 1 4 5 1 9zm-4-13c4-3 8-3 9 0-1 3-5 3-9 0z'/%3E%3Crect x='28' y='138' width='20' height='26' rx='9'/%3E%3Cpath d='M33 135h10M33 167h10M28 147h20M28 155h20'/%3E%3Cpath d='M132 162l14-12 16 6-12 10zm14-12l-4-14 10 10m10 10l10-12'/%3E%3Ccircle cx='105' cy='188' r='13'/%3E%3Cpath d='M98 184h14M101 188h2M107 188h2'/%3E%3C/g%3E%3Cg fill='%23FFFDF9' fill-opacity='0.14' font-family='sans-serif' font-weight='700' font-size='15'%3E%3Ctext x='92' y='34'%3E%E3%81%82%3C/text%3E%3Ctext x='192' y='40'%3E%E6%97%A5%3C/text%3E%3Ctext x='24' y='96'%3E%E3%82%AB%3C/text%3E%3Ctext x='142' y='112'%3E%E6%9C%AC%3C/text%3E%3Ctext x='78' y='145'%3E%E3%81%AE%3C/text%3E%3Ctext x='184' y='162'%3E%E8%AA%9E%3C/text%3E%3Ctext x='32' y='202'%3E%E5%AD%A6%3C/text%3E%3Ctext x='152' y='204'%3E%E8%8A%B1%3C/text%3E%3Ctext x='62' y='64'%3E%E3%81%84%3C/text%3E%3Ctext x='120' y='72'%3E%E3%81%8A%3C/text%3E%3C/g%3E%3C/svg%3E");
+}

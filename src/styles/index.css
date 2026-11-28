@@ -1,0 +1,123 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+    background-color: var(--washi-cream);
+    color: var(--sumi-ink);
+  }
+}
+
+/* Horizontal pill bar scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle floating sakura/logo animation */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.screen-enter {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .screen-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clickable Kanji token styling */
+.kanji-token {
+  display: inline-block;
+  cursor: pointer;
+  border-bottom: 2px dashed var(--vermilion-orange);
+  border-radius: 6px;
+  padding: 0 2px;
+  transition: all 0.18s ease;
+}
+
+.kanji-token:hover,
+.kanji-token:focus-visible,
+.kanji-token:active {
+  background-color: rgba(224, 83, 44, 0.14);
+  color: var(--torii-red);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.kanji-token:focus-visible {
+  box-shadow: 0 0 0 2px var(--torii-red);
+}
+
+/* Furigana & Japanese text scaling */
+.jp-passage {
+  font-size: calc(1.125rem * var(--jp-scale));
+  line-height: 2.25;
+}
+
+.hide-furigana rt {
+  visibility: hidden;
+  opacity: 0;
+}
+
+ruby rt {
+  font-size: 0.62em;
+  color: var(--torii-red);
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+/* Safe area utilities */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
